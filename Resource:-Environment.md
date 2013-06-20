@@ -8,7 +8,7 @@
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-20T11:12:20.8384561+00:00",
+  "LastModifiedOn": "2013-06-20T11:24:11.493483+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/",
@@ -23,51 +23,52 @@
  <thead>
   <tr>
    <td>Name</td>
+   <td>Required</td>
+   <td>Writeable</td>
    <td>Description</td>
   </tr>
  </thead>
  <tbody>
   <tr>
-   <td><strong>Id</strong><br/></td>
-    
-    </td>
+   <td><strong>Id</strong></td>
+   <td></td>
+   <td></td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>Name</strong><br/></td>
-    Required
-    
-    </td>
+   <td><strong>Name</strong></td>
+   <td>Yes</td>
+   <td>PUT and POST</td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>Description</strong><br/></td>
-    
-    </td>
+   <td><strong>Description</strong></td>
+   <td></td>
+   <td>PUT and POST</td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>SortOrder</strong><br/></td>
-    
-    </td>
+   <td><strong>SortOrder</strong></td>
+   <td></td>
+   <td>PUT and POST</td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>LastModifiedOn</strong><br/></td>
-    
-    </td>
+   <td><strong>LastModifiedOn</strong></td>
+   <td></td>
+   <td></td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>LastModifiedBy</strong><br/></td>
-    
-    </td>
+   <td><strong>LastModifiedBy</strong></td>
+   <td></td>
+   <td></td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>Links</strong><br/></td>
-    
-    </td>
+   <td><strong>Links</strong></td>
+   <td></td>
+   <td></td>
    <td>Description</td>
   </tr>
  </tbody>
