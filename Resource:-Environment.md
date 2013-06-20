@@ -8,6 +8,8 @@
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
+  "LastModifiedOn": "2013-06-20T11:12:20.8384561+00:00",
+  "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/",
     "Machines": "/api/environments//machines"
@@ -26,31 +28,46 @@
  </thead>
  <tbody>
   <tr>
-   <td><strong>Id</strong><br/><small>String</small></td>
+   <td><strong>Id</strong><br/></td>
+    
+    </td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>Name</strong><br/><small>String</small></td>
+   <td><strong>Name</strong><br/></td>
+    Required
+    
+    </td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>Description</strong><br/><small>String</small></td>
+   <td><strong>Description</strong><br/></td>
+    
+    </td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>SortOrder</strong><br/><small>Int32</small></td>
+   <td><strong>SortOrder</strong><br/></td>
+    
+    </td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>LastModifiedOn</strong><br/><small>Nullable`1</small></td>
+   <td><strong>LastModifiedOn</strong><br/></td>
+    
+    </td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>LastModifiedBy</strong><br/><small>String</small></td>
+   <td><strong>LastModifiedBy</strong><br/></td>
+    
+    </td>
    <td>Description</td>
   </tr>
   <tr>
-   <td><strong>Links</strong><br/><small>LinkCollection</small></td>
+   <td><strong>Links</strong><br/></td>
+    
+    </td>
    <td>Description</td>
   </tr>
  </tbody>
