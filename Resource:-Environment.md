@@ -8,7 +8,7 @@
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-20T11:36:28.6499359+00:00",
+  "LastModifiedOn": "2013-06-20T11:38:16.2374798+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -67,4 +67,7 @@
 </table>
 
 #### Operations
-##### GET /api2/machines
+
+    GET /api2/machines
+
+Returns a collection of machines.
