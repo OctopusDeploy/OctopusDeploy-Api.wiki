@@ -1,5 +1,3 @@
-## Resource: Environment
-
 Summary
 
 ### Example
