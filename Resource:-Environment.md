@@ -8,7 +8,7 @@
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-20T11:26:41.8037272+00:00",
+  "LastModifiedOn": "2013-06-20T11:28:48.0181305+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/",
@@ -19,7 +19,7 @@
 
 #### Properties
 
-<table style='font-size: 10pt'>
+<table>
  <thead>
   <tr>
    <td>Name</td>
@@ -35,7 +35,7 @@
   </tr>
   <tr>
    <td><strong>Name</strong></td>
-   <td>PUT and POST</td>
+   <td>PUT and POST (required)</td>
    <td>Description</td>
   </tr>
   <tr>
@@ -65,5 +65,4 @@
   </tr>
  </tbody>
 </table>
-
 ### Operations
