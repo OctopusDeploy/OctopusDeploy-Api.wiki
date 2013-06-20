@@ -4,15 +4,15 @@
 
 ```javascript
 {
-  "Id": null,
+  "Id": "DeploymentEnvironments-1234",
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-20T11:28:48.0181305+00:00",
+  "LastModifiedOn": "2013-06-20T11:30:17.8255761+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
-    "Self": "/api/environments/",
-    "Machines": "/api/environments//machines"
+    "Self": "/api/environments/DeploymentEnvironments-1234",
+    "Machines": "/api/environments/DeploymentEnvironments-1234/machines"
   }
 }
 ```
@@ -65,4 +65,5 @@
   </tr>
  </tbody>
 </table>
+
 ### Operations
