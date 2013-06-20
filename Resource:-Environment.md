@@ -1,5 +1,4 @@
 
-
 #### Example
 
 ```javascript
@@ -74,4 +73,4 @@ The following properties are returned by this resource.
 
 Lists all of the registered machines in the current Octopus installation, from all environments. The results will be sorted alphabetically by name.
 
-The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [Learn more about pagination and stale results][Links].
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [Learn more about pagination and stale results][links].
