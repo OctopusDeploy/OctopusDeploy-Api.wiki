@@ -8,7 +8,7 @@
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-20T11:30:17.8255761+00:00",
+  "LastModifiedOn": "2013-06-20T11:36:28.6499359+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -22,9 +22,9 @@
 <table>
  <thead>
   <tr>
-   <td>Name</td>
-   <td>Writeable</td>
-   <td>Description</td>
+   <th>Name</th>
+   <th>Writeable</th>
+   <th>Description</th>
   </tr>
  </thead>
  <tbody>
@@ -66,4 +66,5 @@
  </tbody>
 </table>
 
-### Operations
+#### Operations
+##### GET /api2/machines
