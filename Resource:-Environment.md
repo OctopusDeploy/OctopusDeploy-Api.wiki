@@ -75,15 +75,15 @@ The following operations are supported:
 
     GET /api/environments/{id}
 
-Gets a single environment by ID.
+> Gets a single environment by ID.
 
 ---
 
     GET /api/environments
 
-Lists all of the environments in the current Octopus installation, from any environment group. The results will be sorted by the SortOrder field on each environment.
+> Lists all of the environments in the current Octopus installation, from any environment group. The results will be sorted by the SortOrder field on each environment.
 
-The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [Learn more about pagination and stale results][Links].
+> The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [Learn more about pagination and stale results][Links].
 
 ---
 
