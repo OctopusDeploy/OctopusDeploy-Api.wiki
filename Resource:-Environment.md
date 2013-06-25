@@ -9,7 +9,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-25T02:00:09.7622755+00:00",
+  "LastModifiedOn": "2013-06-25T02:05:24.011929+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -74,7 +74,7 @@ The following operations are supported:
 ***
 
 ```http
-    GET /api/environments/{id}
+    GET /api/environments/{id}HTTP/1.1
 ```
 
 Gets a single environment by ID.
@@ -82,7 +82,9 @@ Gets a single environment by ID.
 
 ***
 
-    GET /api/environments
+```http
+    GET /api/environmentsHTTP/1.1
+```
 
 Lists all of the environments in the current Octopus installation, from any environment group. The results will be sorted by the SortOrder field on each environment.
 
@@ -91,7 +93,9 @@ The response will be a collection of resources. This query uses pagination, so a
 
 ***
 
-    POST /api/environments
+```http
+    POST /api/environmentsHTTP/1.1
+```
 
 Creates a new environment
 
@@ -102,14 +106,18 @@ Note:
 
 ***
 
-    PUT /api/environments
+```http
+    PUT /api/environmentsHTTP/1.1
+```
 
 Modifies an existing environment
 
 
 ***
 
-    DELETE /api/environments/{id}
+```http
+    DELETE /api/environments/{id}HTTP/1.1
+```
 
 Deletes an existing environment.
 
@@ -119,5 +127,3 @@ Note:
 
  - Environments that contain machines cannot be deleted. You will need to move any machines in this environment to a new environment, or delete them, before deleting this environment.
 
-
-***
