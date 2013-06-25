@@ -9,7 +9,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-25T09:58:47.5824086+00:00",
+  "LastModifiedOn": "2013-06-25T10:01:07.3843702+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -125,7 +125,6 @@ Note:
 
  - Only Octopus Administrators can perform this action.
 
-
 ***
 
 ```http
@@ -137,9 +136,7 @@ Creates a new environment.
 Notes:
 
  - If the SortOrder property is 0, it will be automatically set to the highest number so that the environment appears at the end of the list.
-
  - Only Octopus Administrators can perform this action.
-
 
 ***
 
@@ -163,6 +160,4 @@ The resource will be marked as deleted and will no longer appear in any query re
 Notes:
 
  - Environments that contain machines cannot be deleted. You will need to move any machines in this environment to a new environment, or delete them, before deleting this environment.
-
  - Only Octopus Administrators can perform this action.
-
