@@ -9,7 +9,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-25T04:35:54.777054+00:00",
+  "LastModifiedOn": "2013-06-25T09:58:47.5824086+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -94,7 +94,7 @@ Gets a single environment by ID.
 ***
 
 ```http
-GET /api/environments HTTP/1.1
+GET /api/environments{?nonStale,skip} HTTP/1.1
 ```
 
 Lists all of the environments in the current Octopus installation, from any environment group. The results will be sorted by the SortOrder field on each environment.
@@ -105,20 +105,46 @@ The response will be a collection of resources. This query uses pagination, so a
 ***
 
 ```http
-POST /api/environments HTTP/1.1
+GET /api/environments/{id}/machines{?nonStale,skip} HTTP/1.1
 ```
 
-Creates a new environment.
+Lists all of the machines that belong to the given environment.
 
-Note:
-
- - If the SortOrder property is 0, it will be automatically set to the highest number so that the environment appears at the end of the list.
+The response will be a collection of resources. This query uses pagination, so a maximum of 20 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
 
 ***
 
 ```http
-PUT /api/environments HTTP/1.1
+POST /api/environments/sort HTTP/1.1
+```
+
+Takes an array of environment ID's as the request body, uses the order of items in the array to sort the environments on the server. The ID of every environment must be specified.
+
+Note:
+
+ - Only Octopus Administrators can perform this action.
+
+
+***
+
+```http
+POST /api/environments HTTP/1.1
+```
+
+Creates a new environment.
+
+Notes:
+
+ - If the SortOrder property is 0, it will be automatically set to the highest number so that the environment appears at the end of the list.
+
+ - Only Octopus Administrators can perform this action.
+
+
+***
+
+```http
+PUT /api/environments/{id} HTTP/1.1
 ```
 
 Modifies an existing environment.
@@ -134,7 +160,9 @@ Deletes an existing environment.
 
 The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
 
-Note:
+Notes:
 
  - Environments that contain machines cannot be deleted. You will need to move any machines in this environment to a new environment, or delete them, before deleting this environment.
+
+ - Only Octopus Administrators can perform this action.
 
