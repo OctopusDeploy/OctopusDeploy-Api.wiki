@@ -72,7 +72,10 @@ Represents an environment. Environments are user-defined and map to real world d
 The following operations are supported:
 
 ***
+
+```http
     GET /api/environments/{id}
+```
 
 Gets a single environment by ID.
 
