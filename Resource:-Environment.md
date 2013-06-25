@@ -71,6 +71,8 @@ Represents an environment. Environments are user-defined and map to real world d
 
 The following operations are supported:
 
+#### `GET /foo/bar`
+
 ***
 
 ```http
