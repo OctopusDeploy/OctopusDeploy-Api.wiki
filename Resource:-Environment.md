@@ -1,7 +1,7 @@
 Represents an environment. Environments are user-defined and map to real world deployment environments such as development, staging, test and production. 
             Projects are deployed to environments.
 
-#### Example
+### Example
 
 ```javascript
 {
@@ -18,7 +18,7 @@ Represents an environment. Environments are user-defined and map to real world d
 }
 ```
 
-#### Properties
+### Properties
 
 <table>
  <thead>
@@ -67,7 +67,7 @@ Represents an environment. Environments are user-defined and map to real world d
  </tbody>
 </table>
 
-#### Operations
+### Operations
 
 The following operations are supported:
 
