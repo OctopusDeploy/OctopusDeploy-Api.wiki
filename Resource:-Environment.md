@@ -9,7 +9,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-25T01:27:09.8711589+00:00",
+  "LastModifiedOn": "2013-06-25T02:00:09.7622755+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -71,21 +71,22 @@ Represents an environment. Environments are user-defined and map to real world d
 
 The following operations are supported:
 
----
-
+***
     GET /api/environments/{id}
 
 Gets a single environment by ID.
 
----
+
+***
 
     GET /api/environments
 
 Lists all of the environments in the current Octopus installation, from any environment group. The results will be sorted by the SortOrder field on each environment.
 
-The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [Learn more about pagination and stale results][Links].
+The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
----
+
+***
 
     POST /api/environments
 
@@ -95,7 +96,8 @@ Note:
 
  - If the SortOrder property is 0, it will be automatically set to the highest number so that the environment appears at the end of the list.
 
----
+
+***
 
     PUT /api/environments
 
@@ -103,7 +105,6 @@ Modifies an existing environment
 
 
 ***
-
 
     DELETE /api/environments/{id}
 
@@ -115,3 +116,5 @@ Note:
 
  - Environments that contain machines cannot be deleted. You will need to move any machines in this environment to a new environment, or delete them, before deleting this environment.
 
+
+***
