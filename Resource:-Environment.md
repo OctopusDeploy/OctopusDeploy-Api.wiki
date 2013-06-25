@@ -101,7 +101,9 @@ Note:
 
 Modifies an existing environment
 
----
+
+***
+
 
     DELETE /api/environments/{id}
 
