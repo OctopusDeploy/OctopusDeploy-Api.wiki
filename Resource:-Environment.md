@@ -9,7 +9,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-25T04:30:42.3924026+00:00",
+  "LastModifiedOn": "2013-06-25T04:35:54.777054+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -108,7 +108,7 @@ The response will be a collection of resources. This query uses pagination, so a
 POST /api/environments HTTP/1.1
 ```
 
-Creates a new environment
+Creates a new environment.
 
 Note:
 
@@ -121,7 +121,7 @@ Note:
 PUT /api/environments HTTP/1.1
 ```
 
-Modifies an existing environment
+Modifies an existing environment.
 
 
 ***
