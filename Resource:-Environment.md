@@ -9,7 +9,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-25T02:09:17.9642771+00:00",
+  "LastModifiedOn": "2013-06-25T04:30:42.3924026+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -70,6 +70,17 @@ Represents an environment. Environments are user-defined and map to real world d
 #### Operations
 
 The following operations are supported:
+
+***
+
+```http
+GET /api/environments/all HTTP/1.1
+```
+
+Lists the name and ID of all of the environments in the current Octopus installation. The results will be sorted by the SortOrder field on each environment.
+
+The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
+
 
 ***
 
