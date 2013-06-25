@@ -9,7 +9,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Name": "Production",
   "Description": "Our production (live) environment",
   "SortOrder": 4,
-  "LastModifiedOn": "2013-06-25T02:08:18.3792236+00:00",
+  "LastModifiedOn": "2013-06-25T02:08:53.3182539+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/DeploymentEnvironments-1234",
@@ -71,19 +71,31 @@ Represents an environment. Environments are user-defined and map to real world d
 
 The following operations are supported:
 
-#### GET /api/environments/{id}
+***
+
+```http
+GET /api/environments/{id}
+```
 
 Gets a single environment by ID.
 
 
-#### GET /api/environments
+***
+
+```http
+GET /api/environments
+```
 
 Lists all of the environments in the current Octopus installation, from any environment group. The results will be sorted by the SortOrder field on each environment.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
 
-#### POST /api/environments
+***
+
+```http
+POST /api/environments
+```
 
 Creates a new environment
 
@@ -92,12 +104,20 @@ Note:
  - If the SortOrder property is 0, it will be automatically set to the highest number so that the environment appears at the end of the list.
 
 
-#### PUT /api/environments
+***
+
+```http
+PUT /api/environments
+```
 
 Modifies an existing environment
 
 
-#### DELETE /api/environments/{id}
+***
+
+```http
+DELETE /api/environments/{id}
+```
 
 Deletes an existing environment.
 
