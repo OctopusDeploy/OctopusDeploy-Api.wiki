@@ -20,3 +20,7 @@ When building this new API, we will keep the following goals in mind:
 2. To be [hypermedia driven](http://en.wikipedia.org/wiki/HATEOAS), using links and the occasional [URI template](http://tools.ietf.org/html/rfc6570) ([read more](https://github.com/OctopusDeploy/OctopusDeploy-Api/blob/master/sections/links.md))
 3. To have the HTML user inteface for the Octopus web portal dogfood the API
 4. To have a nice client library for .NET available via NuGet
+
+### Learning more
+
+Use the sidebar on the right to learn more about what the Octopus Deploy API supports. 
