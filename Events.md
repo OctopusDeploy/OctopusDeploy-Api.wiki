@@ -14,7 +14,7 @@ Events are automatically created when significant actions take place within Octo
   "Category": "Created",
   "UserId": "users-123",
   "Username": "john.smith",
-  "Occurred": "2013-07-03T03:26:51.884023+00:00",
+  "Occurred": "2013-07-03T03:35:11.3003662+00:00",
   "Message": "Machine My Machine was created",
   "MessageHtml": "Machine <a href='/r/machines-17'>My Machine</a> was created",
   "MessageReferences": [
@@ -26,7 +26,7 @@ Events are automatically created when significant actions take place within Octo
   ],
   "Comments": null,
   "Details": null,
-  "LastModifiedOn": "2013-07-03T03:26:51.8940198+00:00",
+  "LastModifiedOn": "2013-07-03T03:35:11.3103688+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": "/api/environments/Events-1234"
