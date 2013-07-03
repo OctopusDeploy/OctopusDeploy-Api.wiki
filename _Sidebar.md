@@ -1,8 +1,11 @@
 **General concepts**
+
    1. [[Authentication|Authentication]]
    2. [[Links|Links]]
    3. [[Errors|Errors]]
+
 **Resources**
+
    1. [Certificates](Certificates)
    2. [DeploymentProcesses](DeploymentProcesses)
    3. [Deployments](Deployments)
