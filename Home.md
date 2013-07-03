@@ -10,7 +10,7 @@ The Octopus Deploy API is available at:
 
     http://<your-octopus-installation>/api
 
-You'll need an API key to access the API. You can get your API key from your profile page on the Octopus web portal. This should be sent in the `X-Octopus-ApiKey` HTTP header, or in an `apikey` query string parameter. 
+You'll need an API key to access the API. You can get your API key from your profile page on the Octopus web portal. This should be sent in the `X-Octopus-ApiKey` HTTP header, or in an `apikey` query string parameter. [[Learn more about authenticating|Authentication]].
 
 ### Design goals
 
