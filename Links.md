@@ -1,5 +1,3 @@
-## Links
-
 All resources returned by the API contain links to other resources. The idea is that instead of memorizing or hard-coding URL's when using the API, you should start with the root API resource and use links to navigate. 
 
 For example, a `GET` request to `/api` returns a resource that looks like:
