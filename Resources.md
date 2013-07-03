@@ -1,0 +1,26 @@
+## Resources
+
+The following resources are available:
+
+ 1. [Certificate](Certificate resource)
+ 2. [DeploymentProcess](DeploymentProcess resource)
+ 3. [Deployment](Deployment resource)
+ 4. [Environment](Environment resource)
+ 5. [Event](Event resource)
+ 6. [Feed](Feed resource)
+ 7. [Group](Group resource)
+ 8. [Machine](Machine resource)
+ 9. [Package](Package resource)
+ 10. [ProjectGroup](ProjectGroup resource)
+ 11. [Project](Project resource)
+ 12. [RegisterCommand](RegisterCommand resource)
+ 13. [Release](Release resource)
+ 14. [ReleaseSummary](ReleaseSummary resource)
+ 15. [RetentionPolicy](RetentionPolicy resource)
+ 16. [Root](Root resource)
+ 17. [TaskDetails](TaskDetails resource)
+ 18. [Task](Task resource)
+ 19. [TenantPool](TenantPool resource)
+ 20. [Tenant](Tenant resource)
+ 21. [User](User resource)
+ 22. [VariableSet](VariableSet resource)
