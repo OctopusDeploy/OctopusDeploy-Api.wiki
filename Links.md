@@ -8,11 +8,11 @@ For example, a `GET` request to `/api` returns a resource that looks like:
       "ApiVersion": "3.0.0",
       "Links": {
         "Self": "/api",
-        "Environments": "/api/environments{?nonStale,skip}",
-        "Machines": "/api/machines{?nonStale,skip}",
-        "Projects": "/api/projects{?nonStale,skip}",
-        "Feeds": "/api/feeds{?nonStale,skip}",
-        "Tasks": "/api/tasks{?nonStale,skip}",
+        "Environments": "/api/environments{?skip}",
+        "Machines": "/api/machines{?skip}",
+        "Projects": "/api/projects{?skip}",
+        "Feeds": "/api/feeds{?skip}",
+        "Tasks": "/api/tasks{?skip}",
         "Web": "/"
       }
     }
