@@ -18,7 +18,7 @@
   </tr>
   <tr>
    <td><strong>Comments</strong></td>
-   <td></td>
+   <td>POST</td>
    <td></td>
   </tr>
   <tr>
@@ -33,17 +33,12 @@
   </tr>
   <tr>
    <td><strong>ForcePackageDownload</strong></td>
-   <td></td>
+   <td>POST</td>
    <td></td>
   </tr>
   <tr>
    <td><strong>ForceRedeployment</strong></td>
-   <td></td>
-   <td></td>
-  </tr>
-  <tr>
-   <td><strong>HasBookmarks</strong></td>
-   <td></td>
+   <td>POST</td>
    <td></td>
   </tr>
   <tr>
@@ -71,6 +66,13 @@
    <td>POST (required)</td>
    <td></td>
   </tr>
+  <tr>
+   <td><strong>UseGuidedFailure</strong></td>
+   <td>POST</td>
+   <td>If set to true, the deployment will prompt for manual intervention (Fail/Retry/Ignore) when
+            failures are encountered in activities that support it. May be overridden with the
+            Octopus.UseGuidedFailure special variable.</td>
+  </tr>
  </tbody>
 </table>
 
@@ -81,13 +83,16 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/deployments{?nonStale,skip} HTTP/1.1
+GET /api/deployments{?skip,projects,environments} HTTP/1.1
 ```
 
 Lists all of the deployments in the current Octopus installation, from all projects and all releases. The results will be sorted from most recent to least recent deployment.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -97,6 +102,9 @@ GET /api/deployments/{id} HTTP/1.1
 
 Gets a deployment by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -108,6 +116,21 @@ Creates a new deployment.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - The deployment will be executed in the background using a task. You can fetch the task and monitor the progress of the deployment by following the `Task` link returned by the created deployment.
  - Only Octopus Administrators can perform this action.
+
+***
+
+```http
+GET /api/releases/{id}/deployments{?skip} HTTP/1.1
+```
+
+Lists all of the deployments that belong to the given release. Deployments will be ordered from most recent to least recent.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 

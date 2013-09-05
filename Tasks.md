@@ -64,6 +64,11 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
    <td>A boolean value indicating whether the Octopus Server is processing this task.</td>
   </tr>
   <tr>
+   <td><strong>HasPendingInterruptions</strong></td>
+   <td></td>
+   <td>True if the task is waiting for manual intervention.</td>
+  </tr>
+  <tr>
    <td><strong>IsCompleted</strong></td>
    <td></td>
    <td>A value indicating whether the task has completed (that is, not queued, not running, and not paused; may have finished successfully or failed).</td>
@@ -125,6 +130,9 @@ GET /api/tasks/details/{id} HTTP/1.1
 
 Gets a single task by ID, including the full task log as a tree of activity elements.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -134,6 +142,9 @@ GET /api/tasks/raw/{id} HTTP/1.1
 
 Gets the full task log of a given resource as plain text. Useful when the log needs to be rendered to a console or sent as an email attachment.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -143,17 +154,23 @@ GET /api/tasks/{id} HTTP/1.1
 
 Gets a single task by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/tasks{?nonStale,skip} HTTP/1.1
+GET /api/tasks{?skip} HTTP/1.1
 ```
 
 Lists all of the tasks in the current Octopus installation. The results will be sorted from newest to oldest.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -163,8 +180,9 @@ POST /api/tasks/rerun/{id} HTTP/1.1
 
 Creates a new task and executes it, using a given task as the input. Note that deployment tasks cannot be re-run.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 
 ***
@@ -175,8 +193,9 @@ POST /api/tasks/cancel/{id} HTTP/1.1
 
 Marks the given task as cancelled.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 
 ***
@@ -189,6 +208,7 @@ Creates a new task.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - The task name must be one of: Backup, Health, Retention, Upgrade, TestEmail
  - Only Octopus Administrators can perform this action.
 

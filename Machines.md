@@ -17,6 +17,11 @@
    <td>A unique ID for this resource.</td>
   </tr>
   <tr>
+   <td><strong>CommunicationStyle</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Disabled</strong></td>
    <td>POST, PUT</td>
    <td></td>
@@ -52,6 +57,11 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>Squid</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Status</strong></td>
    <td></td>
    <td></td>
@@ -68,7 +78,7 @@
   </tr>
   <tr>
    <td><strong>Uri</strong></td>
-   <td>POST, PUT (required)</td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
  </tbody>
@@ -81,13 +91,16 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/environments/{id}/machines{?nonStale,skip} HTTP/1.1
+GET /api/environments/{id}/machines{?skip} HTTP/1.1
 ```
 
 Lists all of the machines that belong to the given environment.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 20 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -97,17 +110,23 @@ GET /api/machines/{id} HTTP/1.1
 
 Gets a single machine by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/machines{?nonStale,skip} HTTP/1.1
+GET /api/machines{?skip} HTTP/1.1
 ```
 
 Lists all of the registered machines in the current Octopus installation, from all environments. The results will be sorted alphabetically by name.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -117,8 +136,10 @@ POST /api/machines HTTP/1.1
 
 Creates a new machine.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
+ - Communications will be reconfigured so that the machine can connect to the server.
  - Only Octopus Administrators can perform this action.
 
 ***
@@ -129,8 +150,10 @@ PUT /api/machines/{id} HTTP/1.1
 
 Modifies an existing machine.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
+ - Communications will be reconfigured so that the machine can connect to the server.
  - Only Octopus Administrators can perform this action.
 
 ***
@@ -143,8 +166,10 @@ Deletes an existing machine.
 
 The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
+ - Communications will be reconfigured so that the machine can connect to the server.
  - Only Octopus Administrators can perform this action.
 
 ***
@@ -155,4 +180,7 @@ GET /api/machineroles/all HTTP/1.1
 
 Gets all machine roles that have been defined in this Octopus installation. The result will be a string array.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 

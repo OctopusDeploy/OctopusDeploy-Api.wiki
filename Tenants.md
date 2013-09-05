@@ -70,6 +70,9 @@ Lists all of the tenants that belong to the given tenant pool.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -79,17 +82,23 @@ GET /api/tenants/{id} HTTP/1.1
 
 Gets a tenant by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/tenants{?nonStale,skip} HTTP/1.1
+GET /api/tenants{?skip} HTTP/1.1
 ```
 
 Lists all of the tenants in the current Octopus installation, from all tenant pools. The results will be sorted alphabetically by name.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 50 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -101,6 +110,7 @@ Creates a tenant.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - This resource can have variables associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the variables.
  - Only Octopus Administrators can perform this action.
 
@@ -112,8 +122,9 @@ PUT /api/tenants/{id} HTTP/1.1
 
 Modifies an existing tenant.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 
 ***
@@ -126,7 +137,8 @@ Deletes an existing tenant.
 
 The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 

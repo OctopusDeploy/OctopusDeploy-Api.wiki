@@ -63,6 +63,9 @@ Lists the name and ID of all of the tenant pools in the current Octopus installa
 
 The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -72,17 +75,23 @@ GET /api/tenantpools/{id} HTTP/1.1
 
 Gets a single tenant pool by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/tenantpools{?nonStale,skip} HTTP/1.1
+GET /api/tenantpools{?skip} HTTP/1.1
 ```
 
 Lists all of the tenant pools in the current Octopus installation. The results will be sorted alphabetically by name.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -94,6 +103,9 @@ Lists all of the tenants that belong to the given tenant pool.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -105,6 +117,7 @@ Creates a new tenant pool.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - This resource can have variables associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the variables.
  - Only Octopus Administrators can perform this action.
 
@@ -116,6 +129,9 @@ PUT /api/tenantpools/{id} HTTP/1.1
 
 Modifies an existing tenant pool.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -129,6 +145,7 @@ The resource will be marked as deleted and will no longer appear in any query re
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Tenant pools that contain tenants cannot be deleted. You will need to move any tenants in this pool to a new pool, or delete them, before deleting this tenant pool.
  - Only Octopus Administrators can perform this action.
 

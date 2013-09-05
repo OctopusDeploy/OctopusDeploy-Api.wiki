@@ -66,17 +66,23 @@ GET /api/feeds/{id} HTTP/1.1
 
 Gets a single feed by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/feeds{?nonStale,skip} HTTP/1.1
+GET /api/feeds{?skip} HTTP/1.1
 ```
 
 Lists all of the external NuGet feeds used by the current Octopus installation. The results will be sorted alphabetically by name.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -88,6 +94,7 @@ Creates a feed.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - The feed password can be changed using the `NewPassword` property.
  - Only Octopus Administrators can perform this action.
 
@@ -101,6 +108,7 @@ Modifies an existing feed.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - The feed password can be changed using the `NewPassword` property.
  - Only Octopus Administrators can perform this action.
 
@@ -114,7 +122,8 @@ Deletes an existing feed.
 
 The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 

@@ -68,7 +68,7 @@
   </tr>
   <tr>
    <td><strong>SelectedPackages</strong></td>
-   <td>POST, PUT</td>
+   <td></td>
    <td></td>
   </tr>
   <tr>
@@ -86,24 +86,42 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/projects/{id}/releases{?nonStale,skip} HTTP/1.1
+GET /api/projects/{id}/releases{/version}{?skip} HTTP/1.1
 ```
 
 Lists all of the releases that belong to the given project. Releases will be ordered from most recent to least recent.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/releases{?nonStale,skip} HTTP/1.1
+GET /api/releases{?skip} HTTP/1.1
 ```
 
 Lists all of the releases in the current Octopus installation, from all projects. The results will be sorted from most recent to least recent release.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
+
+***
+
+```http
+GET /api/projects/{id}/releases/{version} HTTP/1.1
+```
+
+Gets a single release by project ID and version number.
+
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -113,6 +131,23 @@ GET /api/releases/{id} HTTP/1.1
 
 Gets a release by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
+
+***
+
+```http
+GET /api/releases/{id}/deployments{?skip} HTTP/1.1
+```
+
+Lists all of the deployments that belong to the given release. Deployments will be ordered from most recent to least recent.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -124,6 +159,21 @@ Creates a new release.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
+ - You must set the `ProjectId` field to a valid project. A snapshot of the deployment process and variables will be created.
+ - Only Octopus Administrators can perform this action.
+
+***
+
+```http
+PUT /api/releases/{id} HTTP/1.1
+```
+
+Updates an existing release.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
  - You must set the `ProjectId` field to a valid project. A snapshot of the deployment process and variables will be created.
  - Only Octopus Administrators can perform this action.
 

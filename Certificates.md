@@ -51,13 +51,17 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/certificates{?nonStale,skip} HTTP/1.1
+GET /api/certificates{?skip} HTTP/1.1
 ```
 
 Lists all of the X509 certificates in the current Octopus installation.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Only Octopus Administrators can perform this action.
 
 ***
 
@@ -67,6 +71,9 @@ GET /api/certificates/{id} HTTP/1.1
 
 Gets a certificate by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -76,7 +83,8 @@ POST /api/certificates/{id} HTTP/1.1
 
 Regenerates a certificate by ID
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 

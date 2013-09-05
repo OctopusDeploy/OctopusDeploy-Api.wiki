@@ -57,6 +57,9 @@ GET /api/variables/{id} HTTP/1.1
 
 Gets a variable set by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -66,4 +69,7 @@ PUT /api/variables/{id} HTTP/1.1
 
 Updates a variable set.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 

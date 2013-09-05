@@ -27,11 +27,6 @@ Represents a project.
    <td><br/>Not included in query results; you must fetch the resource directly by following the 'Self' link</td>
   </tr>
   <tr>
-   <td><strong>HasSteps</strong></td>
-   <td></td>
-   <td><br/>Not included in query results; you must fetch the resource directly by following the 'Self' link</td>
-  </tr>
-  <tr>
    <td><strong>IsDisabled</strong></td>
    <td>POST, PUT</td>
    <td></td>
@@ -88,6 +83,9 @@ Lists all of the projects that belong to the given project group.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -99,37 +97,49 @@ Lists the name and ID of all of the projects in the current Octopus installation
 
 The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/projects/{id}/releases{?nonStale,skip} HTTP/1.1
+GET /api/projects/{id}/releases{/version}{?skip} HTTP/1.1
 ```
 
 Lists all of the releases that belong to the given project. Releases will be ordered from most recent to least recent.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/projects/{id} HTTP/1.1
+GET /api/projects/{idOrSlug} HTTP/1.1
 ```
 
-Gets a single project by ID.
+Gets a single project by ID or Slug.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/projects{?nonStale,skip} HTTP/1.1
+GET /api/projects{?skip} HTTP/1.1
 ```
 
 Lists all of the projects in the current Octopus installation, from all project groups. The results will be sorted alphabetically by name.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -141,6 +151,7 @@ Creates a new project.
 
 Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - This resource can have variables associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the variables.
  - This resource will have a deployment process associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the deployment process.
  - Only Octopus Administrators can perform this action.
@@ -153,8 +164,9 @@ PUT /api/projects/{id} HTTP/1.1
 
 Modifies an existing project.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 
 ***
@@ -167,7 +179,8 @@ Deletes an existing project.
 
 The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
 
-Note:
+Notes:
 
+ - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
 

@@ -37,7 +37,27 @@
    <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
   </tr>
   <tr>
+   <td><strong>NuGetFeedId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Published</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>ReleaseNotes</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>Summary</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>Title</strong></td>
    <td></td>
    <td></td>
   </tr>
@@ -52,4 +72,24 @@
 ### Operations
 
 The following operations are supported:
+
+***
+
+```http
+GET /api/feeds/{id}/packages HTTP/1.1
+```
+
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
+
+***
+
+```http
+GET /api/feeds/{id}/packages/notes HTTP/1.1
+```
+
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 

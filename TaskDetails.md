@@ -42,6 +42,11 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>Progress</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Task</strong></td>
    <td></td>
    <td></td>

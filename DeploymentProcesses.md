@@ -17,26 +17,6 @@
    <td>A unique ID for this resource.</td>
   </tr>
   <tr>
-   <td><strong>CompletionSteps</strong></td>
-   <td></td>
-   <td></td>
-  </tr>
-  <tr>
-   <td><strong>ExecuteSteps</strong></td>
-   <td></td>
-   <td></td>
-  </tr>
-  <tr>
-   <td><strong>FailureSteps</strong></td>
-   <td></td>
-   <td></td>
-  </tr>
-  <tr>
-   <td><strong>InitializeSteps</strong></td>
-   <td></td>
-   <td></td>
-  </tr>
-  <tr>
    <td><strong>LastModifiedBy</strong></td>
    <td></td>
    <td>The username of the user who last modified this resource.</td>
@@ -56,6 +36,11 @@
    <td></td>
    <td></td>
   </tr>
+  <tr>
+   <td><strong>Steps</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
  </tbody>
 </table>
 
@@ -71,6 +56,9 @@ GET /api/deploymentprocesses/{id} HTTP/1.1
 
 Gets a deployment process by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -80,4 +68,7 @@ PUT /api/deploymentprocesses/{id} HTTP/1.1
 
 Modifies a deployment process. Only allowed for deployment processes owned by a project (cannot be used to change the deployment process owned by a release).
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 

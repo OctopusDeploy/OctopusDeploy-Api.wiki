@@ -103,6 +103,9 @@ GET /api/users/me HTTP/1.1
 
 Gets information about the current user.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
@@ -112,15 +115,21 @@ GET /api/users/{id} HTTP/1.1
 
 Gets a single user by ID.
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
 ***
 
 ```http
-GET /api/users{?nonStale,skip} HTTP/1.1
+GET /api/users{?skip} HTTP/1.1
 ```
 
 Lists all of the users in the current Octopus installation, from all teams. The results will be sorted alphabetically by username.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
 
