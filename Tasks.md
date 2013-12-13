@@ -18,13 +18,18 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>Arguments</strong></td>
-   <td>POST (required)</td>
-   <td>Any arguments to the task. For a `Deploy` task, this will be the ID of the corresponding deployment resource. Most other 
-            tasks do not use arguments.</td>
+   <td>POST</td>
+   <td>Any arguments to the task.</td>
+  </tr>
+  <tr>
+   <td><strong>CanRerun</strong></td>
+   <td></td>
+   <td>If true, then the task can be used as the basis for a
+            new task with the same effect.</td>
   </tr>
   <tr>
    <td><strong>Completed</strong></td>
@@ -67,6 +72,12 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
    <td><strong>HasPendingInterruptions</strong></td>
    <td></td>
    <td>True if the task is waiting for manual intervention.</td>
+  </tr>
+  <tr>
+   <td><strong>HasWarningsOrErrors</strong></td>
+   <td></td>
+   <td>True if any warnings or non-fatal errors were recorded in
+            the task log during execution.</td>
   </tr>
   <tr>
    <td><strong>IsCompleted</strong></td>
@@ -125,26 +136,28 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/tasks/details/{id} HTTP/1.1
+GET /api/tasks/{id}/details HTTP/1.1
 ```
 
 Gets a single task by ID, including the full task log as a tree of activity elements.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `TaskViewLog` permission covering relevant resources.
 
 ***
 
 ```http
-GET /api/tasks/raw/{id} HTTP/1.1
+GET /api/tasks/{id}/raw HTTP/1.1
 ```
 
 Gets the full task log of a given resource as plain text. Useful when the log needs to be rendered to a console or sent as an email attachment.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `TaskViewLog` permission covering relevant resources.
 
 ***
 
@@ -154,23 +167,25 @@ GET /api/tasks/{id} HTTP/1.1
 
 Gets a single task by ID.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `TaskView` permission covering relevant projects and environments.
 
 ***
 
 ```http
-GET /api/tasks{?skip} HTTP/1.1
+GET ~/api/tasks{?skip} HTTP/1.1
 ```
 
 Lists all of the tasks in the current Octopus installation. The results will be sorted from newest to oldest.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `TaskView` permission covering relevant projects and environments.
 
 ***
 
@@ -183,12 +198,12 @@ Creates a new task and executes it, using a given task as the input. Note that d
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `TaskCreate` permission covering relevant resources.
 
 ***
 
 ```http
-POST /api/tasks/cancel/{id} HTTP/1.1
+POST /api/tasks/{id}/cancel HTTP/1.1
 ```
 
 Marks the given task as cancelled.
@@ -196,7 +211,7 @@ Marks the given task as cancelled.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `TaskCancel` permission covering relevant resources.
 
 ***
 
@@ -209,6 +224,7 @@ Creates a new task.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `TaskCreate` permission covering relevant projects and environments.
  - The task name must be one of: Backup, Health, Retention, Upgrade, TestEmail
- - Only Octopus Administrators can perform this action.
+ - Health check tasks require EnvironmentView and MachineEdit permissions in the environments being checked; all others require administrator permission.
 

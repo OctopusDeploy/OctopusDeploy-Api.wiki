@@ -1,5 +1,4 @@
-Represents a collection of variables that is attached to a document. Variables can be attached 
-            to projects, environments, and globally.
+Represents a collection of variables that is attached to a document.
 
 ### Properties
 
@@ -15,7 +14,7 @@ Represents a collection of variables that is attached to a document. Variables c
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -38,7 +37,12 @@ Represents a collection of variables that is attached to a document. Variables c
    <td>The ID of the document that owns these variables.</td>
   </tr>
   <tr>
-   <td><strong>Variables</strong></td>
+   <td><strong>ScopeValues</strong></td>
+   <td></td>
+   <td>Gets the scope values that apply to the variables.</td>
+  </tr>
+  <tr>
+   <td><strong>[[Variables|Variables]]</strong></td>
    <td></td>
    <td>Gets the collection of variables.</td>
   </tr>
@@ -57,9 +61,12 @@ GET /api/variables/{id} HTTP/1.1
 
 Gets a variable set by ID.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `VariableView` permission covering relevant resources.
+ - Unless the variable set is frozen, current scope values will be loaded from the installation.
+ - Only variables that the user has access to view will be returned in the result.
 
 ***
 
@@ -69,7 +76,21 @@ PUT /api/variables/{id} HTTP/1.1
 
 Updates a variable set.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `VariableEdit` permission covering relevant resources.
+
+***
+
+```http
+GET /api/variables/names HTTP/1.1
+```
+
+List the names of existing variables in the specified project.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `VariableView` permission covering relevant resources.
 

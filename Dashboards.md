@@ -14,15 +14,15 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
-   <td><strong>Environments</strong></td>
+   <td><strong>[[Environments|DashboardEnvironments]]</strong></td>
    <td></td>
    <td></td>
   </tr>
   <tr>
-   <td><strong>Items</strong></td>
+   <td><strong>[[Items|DashboardItems]]</strong></td>
    <td></td>
    <td></td>
   </tr>
@@ -42,12 +42,12 @@
    <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
   </tr>
   <tr>
-   <td><strong>ProjectGroups</strong></td>
+   <td><strong>[[ProjectGroups|DashboardProjectGroups]]</strong></td>
    <td></td>
    <td></td>
   </tr>
   <tr>
-   <td><strong>Projects</strong></td>
+   <td><strong>[[Projects|DashboardProjects]]</strong></td>
    <td></td>
    <td></td>
   </tr>

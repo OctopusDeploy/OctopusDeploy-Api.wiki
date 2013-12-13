@@ -14,7 +14,7 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>ApiKey</strong></td>
@@ -37,6 +37,11 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>IsRequestor</strong></td>
+   <td></td>
+   <td>A value indicating whether this user resource represents the user who requested it.</td>
+  </tr>
+  <tr>
    <td><strong>LastModifiedBy</strong></td>
    <td></td>
    <td>The username of the user who last modified this resource.</td>
@@ -53,7 +58,7 @@
   </tr>
   <tr>
    <td><strong>Password</strong></td>
-   <td>POST, PUT (required)</td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
@@ -92,7 +97,7 @@ Revokes the authentication cookie from the current session.
 POST /api/users/register HTTP/1.1
 ```
 
-Registers a new user. Unless the first administrator user is being created, an invitation code must be provided.
+Registers a new user and responds with an authentication cookie. Unless the first administrator user is being registered, an invitation code must be provided.
 
 
 ***
@@ -110,10 +115,36 @@ Note:
 ***
 
 ```http
+POST /api/users HTTP/1.1
+```
+
+Creates a new user.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Only Octopus Administrators can perform this action.
+
+***
+
+```http
 GET /api/users/{id} HTTP/1.1
 ```
 
 Gets a single user by ID.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Only Octopus Administrators can request user information about another user.
+
+***
+
+```http
+PUT /api/users/{id} HTTP/1.1
+```
+
+Modifies an existing user.
 
 Note:
 
@@ -122,14 +153,58 @@ Note:
 ***
 
 ```http
-GET /api/users{?skip} HTTP/1.1
+DELETE /api/users/{id} HTTP/1.1
+```
+
+Delete an existing user.
+
+The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Only Octopus Administrators can perform this action.
+ - You cannot delete your own account.
+
+***
+
+```http
+POST /api/users/{id}/reset-apikey HTTP/1.1
+```
+
+Resets the API key of a user to a generated value.
+
+Note:
+
+ - Users must be authenticated with an API key to perform this action.
+
+***
+
+```http
+GET ~/api/users{?skip} HTTP/1.1
 ```
 
 Lists all of the users in the current Octopus installation, from all teams. The results will be sorted alphabetically by username.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `UserView` permission.
+
+***
+
+```http
+GET /api/users/all HTTP/1.1
+```
+
+Lists all of the users in the current Octopus installation. The results will be sorted alphabetically by `Username`.
+
+The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `UserView` permission.
 

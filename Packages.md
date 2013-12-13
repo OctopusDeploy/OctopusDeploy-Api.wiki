@@ -14,7 +14,7 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>Description</strong></td>
@@ -79,9 +79,10 @@ The following operations are supported:
 GET /api/feeds/{id}/packages HTTP/1.1
 ```
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `FeedView` permission.
 
 ***
 
@@ -89,7 +90,8 @@ Note:
 GET /api/feeds/{id}/packages/notes HTTP/1.1
 ```
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `FeedView` permission.
 

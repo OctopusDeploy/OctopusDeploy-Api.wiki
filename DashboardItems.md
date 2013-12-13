@@ -14,7 +14,12 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
+  </tr>
+  <tr>
+   <td><strong>CompletedTime</strong></td>
+   <td></td>
+   <td></td>
   </tr>
   <tr>
    <td><strong>Created</strong></td>
@@ -27,12 +32,32 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>Duration</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>EnvironmentId</strong></td>
    <td></td>
    <td></td>
   </tr>
   <tr>
    <td><strong>ErrorMessage</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>HasPendingInterruptions</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>HasWarningsOrErrors</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>HasWarningsOrErrorsOptional</strong></td>
    <td></td>
    <td></td>
   </tr>
@@ -53,6 +78,11 @@
   </tr>
   <tr>
    <td><strong>ProjectId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>QueueTime</strong></td>
    <td></td>
    <td></td>
   </tr>

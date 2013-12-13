@@ -14,7 +14,7 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>CommunicationStyle</strong></td>
@@ -22,12 +22,12 @@
    <td></td>
   </tr>
   <tr>
-   <td><strong>Disabled</strong></td>
+   <td><strong>EnvironmentIds</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
-   <td><strong>Environments</strong></td>
+   <td><strong>IsDisabled</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>
@@ -91,16 +91,18 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/environments/{id}/machines{?skip} HTTP/1.1
+GET ~/api/environments/{id}/machines{?skip} HTTP/1.1
 ```
 
 Lists all of the machines that belong to the given environment.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 20 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `EnvironmentView` permission covering relevant environments.
+ - Access is restricted to users in teams with `MachineView` permission covering relevant environments.
 
 ***
 
@@ -110,23 +112,25 @@ GET /api/machines/{id} HTTP/1.1
 
 Gets a single machine by ID.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Users must have the 'MachineView' permission in at least one environment for each machine.
 
 ***
 
 ```http
-GET /api/machines{?skip} HTTP/1.1
+GET ~/api/machines{?skip} HTTP/1.1
 ```
 
 Lists all of the registered machines in the current Octopus installation, from all environments. The results will be sorted alphabetically by name.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Users must have the 'MachineView' permission in at least one environment for each machine.
 
 ***
 
@@ -139,8 +143,9 @@ Creates a new machine.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Users must have the 'MachineCreate' permission in at least one environment for each machine.
+ - If the machine duplicates an existing machine's `Thumbprint` or `SQUID`, the caller must have `MachineEdit` permission to the duplicated machine.
  - Communications will be reconfigured so that the machine can connect to the server.
- - Only Octopus Administrators can perform this action.
 
 ***
 
@@ -153,8 +158,10 @@ Modifies an existing machine.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Users must have the 'MachineEdit' permission in at least one environment for each machine.
+ - If the machine duplicates an existing machine's `Thumbprint` or `SQUID`, the caller must have `MachineEdit` permission to the duplicated machine.
+ - If the machine's SQUID is not supplied, the Octopus server will discover it automatically.
  - Communications will be reconfigured so that the machine can connect to the server.
- - Only Octopus Administrators can perform this action.
 
 ***
 
@@ -169,8 +176,34 @@ The resource will be marked as deleted and will no longer appear in any query re
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Users must have the 'MachineDelete' permission in at least one environment for each machine.
  - Communications will be reconfigured so that the machine can connect to the server.
- - Only Octopus Administrators can perform this action.
+
+***
+
+```http
+GET /api/machines/discover HTTP/1.1
+```
+
+Interrogate a machine for communication details so that it may be added to the installation.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `MachineView` permission covering relevant resources.
+
+***
+
+```http
+GET /api/machines/{id}/connection HTTP/1.1
+```
+
+Get the status of the network connection between the Octopus server and a machine.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `MachineView` permission covering relevant resources.
 
 ***
 
@@ -180,7 +213,8 @@ GET /api/machineroles/all HTTP/1.1
 
 Gets all machine roles that have been defined in this Octopus installation. The result will be a string array.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `EnvironmentView` permission covering relevant resources.
 

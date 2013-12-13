@@ -14,7 +14,7 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>DeploymentProcessId</strong></td>
@@ -42,6 +42,11 @@
    <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
   </tr>
   <tr>
+   <td><strong>NextVersionIncrement</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Packages</strong></td>
    <td></td>
    <td></td>
@@ -61,7 +66,8 @@ GET /api/deploymentprocesses/{id}/template HTTP/1.1
 
 Gets all of the information necessary for creating or editing a release using this deployment process.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ReleaseView` and `ProcessView` permissions covering relevant resources.
 

@@ -14,15 +14,15 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
-   <td><strong>IncludedEnvironments</strong></td>
+   <td><strong>IncludedEnvironmentIds</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
-   <td><strong>IncludedProjects</strong></td>
+   <td><strong>IncludedProjectIds</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>

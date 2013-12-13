@@ -15,7 +15,7 @@ Artifacts are files like documents and test results that may be stored
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>Created</strong></td>
@@ -64,16 +64,17 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/artifacts{?skip,regarding} HTTP/1.1
+GET ~/api/artifacts{?skip,regarding} HTTP/1.1
 ```
 
 Lists all of the artifacts in the current Octopus installation, from all releases. The results will be sorted by date from most recently to least recently created.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ArtifactView` permission covering relevant resources.
 
 ***
 
@@ -83,9 +84,10 @@ GET /api/artifacts/{id} HTTP/1.1
 
 Gets a single artifact by ID.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ArtifactView` permission covering relevant projects and environments.
 
 ***
 
@@ -95,9 +97,11 @@ POST /api/artifacts HTTP/1.1
 
 Creates a new artifacts.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ArtifactCreate` permission covering relevant projects and environments.
+ - Project and environment ids can be included in `RelatedDocumentIds` if permission to access the resource is restricted.
 
 ***
 
@@ -107,9 +111,11 @@ PUT /api/artifacts/{id} HTTP/1.1
 
 Modifies an existing artifact.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ArtifactEdit` permission covering relevant projects and environments.
+ - Project and environment ids can be included in `RelatedDocumentIds` if permission to access the resource is restricted.
 
 ***
 
@@ -121,7 +127,8 @@ Deletes an existing artifact.
 
 The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ArtifactDelete` permission covering relevant projects and environments.
 

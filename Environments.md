@@ -10,11 +10,11 @@ Represents an environment. Environments are user-defined and map to real world d
   "Description": "Our production (live) environment",
   "SortOrder": 4,
   "UseGuidedFailure": false,
-  "LastModifiedOn": "2013-09-26T02:19:19.7725933+00:00",
+  "LastModifiedOn": "2013-12-13T02:25:47.7263632+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
-    "Self": "/api/environments/Environments-123",
-    "Machines": "/api/environments/Environments-123/machines"
+    "Self": {},
+    "Machines": {}
   }
 }
 ```
@@ -33,7 +33,7 @@ Represents an environment. Environments are user-defined and map to real world d
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>Description</strong></td>
@@ -87,7 +87,7 @@ The following operations are supported:
 GET /api/environments/all HTTP/1.1
 ```
 
-Lists the name and id of all of the environments in the current Octopus installation. The results will be sorted by the `SortOrder` field on each environment.
+Lists the name and ID of all of the environments in the current Octopus installation. The results will be sorted by the `SortOrder` field on each environment.
 
 The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
 
@@ -102,7 +102,7 @@ Notes:
 GET /api/environments/{id} HTTP/1.1
 ```
 
-Gets a single environment by id.
+Gets a single environment by ID.
 
 Notes:
 
@@ -112,10 +112,10 @@ Notes:
 ***
 
 ```http
-GET /api/environments{?skip} HTTP/1.1
+GET ~/api/environments{?skip} HTTP/1.1
 ```
 
-Lists all of the environments in the current Octopus installation, from any environment group. The results will be sorted by the `SortOrder` field on each environment.
+Lists all of the environments in the current Octopus installation. The results will be sorted by the `SortOrder` field on each environment.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
@@ -127,7 +127,7 @@ Notes:
 ***
 
 ```http
-GET /api/environments/{id}/machines{?skip} HTTP/1.1
+GET ~/api/environments/{id}/machines{?skip} HTTP/1.1
 ```
 
 Lists all of the machines that belong to the given environment.
@@ -146,12 +146,12 @@ Notes:
 PUT /api/environments/sortorder HTTP/1.1
 ```
 
-Takes an array of environment ids as the request body, uses the order of items in the array to sort the environments on the server. The id of every environment must be specified.
+Takes an array of environment IDs as the request body, uses the order of items in the array to sort the environments on the server. The ID of every environment must be specified.
 
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `EnvironmentEdit` permission.
 
 ***
 
@@ -193,5 +193,5 @@ The resource will be marked as deleted and will no longer appear in any query re
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Environments that contain machines cannot be deleted. You will need to move any machines in this environment to a new environment, or delete them, before deleting this environment.
  - Access is restricted to users in teams with `EnvironmentDelete` permission covering relevant environments.
+

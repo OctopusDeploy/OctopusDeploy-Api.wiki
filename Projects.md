@@ -14,7 +14,7 @@ Represents a project.
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>DeploymentProcessId</strong></td>
@@ -24,7 +24,14 @@ Represents a project.
   <tr>
    <td><strong>Description</strong></td>
    <td>POST, PUT</td>
-   <td><br/>Not included in query results; you must fetch the resource directly by following the 'Self' link</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>IncludedLibraryVariableSetIds</strong></td>
+   <td>POST, PUT</td>
+   <td>Library variable sets included in the project. Sets are listed in order
+            of precedence, with earlier items in the list overriding any variables
+            with the same name and scope definition appearing later in the list.</td>
   </tr>
   <tr>
    <td><strong>IsDisabled</strong></td>
@@ -76,16 +83,18 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/projectgroups/{id}/projects HTTP/1.1
+GET ~/api/projectgroups/{id}/projects HTTP/1.1
 ```
 
 Lists all of the projects that belong to the given project group.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectGroupView` permission.
+ - Access is restricted to users in teams with `ProjectView` permission covering relevant projects.
 
 ***
 
@@ -97,23 +106,10 @@ Lists the name and ID of all of the projects in the current Octopus installation
 
 The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
-
-***
-
-```http
-GET /api/projects/{id}/releases{/version}{?skip} HTTP/1.1
-```
-
-Lists all of the releases that belong to the given project. Releases will be ordered from most recent to least recent.
-
-The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
-
-Note:
-
- - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectView` permission covering relevant projects.
 
 ***
 
@@ -123,23 +119,25 @@ GET /api/projects/{idOrSlug} HTTP/1.1
 
 Gets a single project by ID or Slug.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectView` permission covering relevant projects.
 
 ***
 
 ```http
-GET /api/projects{?skip} HTTP/1.1
+GET ~/api/projects{?skip} HTTP/1.1
 ```
 
 Lists all of the projects in the current Octopus installation, from all project groups. The results will be sorted alphabetically by name.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectView` permission covering relevant projects.
 
 ***
 
@@ -152,9 +150,10 @@ Creates a new project.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectCreate` permission.
+ - Included library variable sets must be specified at most once.
  - This resource can have variables associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the variables.
  - This resource will have a deployment process associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the deployment process.
- - Only Octopus Administrators can perform this action.
 
 ***
 
@@ -167,7 +166,7 @@ Modifies an existing project.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `ProjectEdit` permission covering relevant projects.
 
 ***
 
@@ -182,5 +181,34 @@ The resource will be marked as deleted and will no longer appear in any query re
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `ProjectDelete` permission covering relevant projects.
+
+***
+
+```http
+GET /api/projects/pulse HTTP/1.1
+```
+
+Gets information about the most significant recent deployments of the specified projects.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `DeploymentView` permission covering relevant resources.
+
+***
+
+```http
+GET ~/api/projects/{id}/releases{/version}{?skip} HTTP/1.1
+```
+
+Lists all of the releases that belong to the given project. Releases will be ordered from most recent to least recent.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectView` permission covering relevant projects.
+ - Access is restricted to users in teams with `ReleaseView` permission covering relevant projects.
 

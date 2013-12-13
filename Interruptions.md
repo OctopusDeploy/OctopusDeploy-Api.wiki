@@ -15,12 +15,18 @@ An interruption is a request by a process running in the Octopus server for
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>CanTakeResponsibility</strong></td>
    <td></td>
    <td>A value indicating whether the current user has permissions to take responsibility for this interruption.</td>
+  </tr>
+  <tr>
+   <td><strong>CorrelationId</strong></td>
+   <td></td>
+   <td>The correlation ID of the activity in which the interruption was requested,
+            if any.</td>
   </tr>
   <tr>
    <td><strong>Created</strong></td>
@@ -63,7 +69,7 @@ An interruption is a request by a process running in the Octopus server for
    <td>Gets the ids of documents related to this interruption.</td>
   </tr>
   <tr>
-   <td><strong>ResponsibleGroupIds</strong></td>
+   <td><strong>ResponsibleTeamIds</strong></td>
    <td></td>
    <td>Gets the ids of groups that can take responsibility for this interruption.</td>
   </tr>
@@ -92,16 +98,17 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/interruptions{?skip,regarding,pendingOnly} HTTP/1.1
+GET ~/api/interruptions{?skip,regarding,pendingOnly} HTTP/1.1
 ```
 
 Lists interruptions for user attention. The results will be sorted by date from most recently to least recently created.
 
 The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `InterruptionViewSubmitResponsible` permission covering relevant resources.
 
 ***
 
@@ -111,9 +118,10 @@ GET /api/interruptions/{id} HTTP/1.1
 
 Gets a single interruption by ID.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Users must be in a responsible team and have the `InterruptionViewSubmitResponsible` permission, or have the `InterruptionView` permission in the project/environment that generated the interruption.
 
 ***
 
@@ -123,9 +131,10 @@ POST /api/interruptions/{id}/submit HTTP/1.1
 
 Submits a dictionary of form values for the interruption. Only the user with responsibility for this interruption can submit this form.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `InterruptionViewSubmitResponsible` permission covering relevant resources.
 
 ***
 
@@ -133,11 +142,12 @@ Note:
 PUT /api/interruptions/{id}/responsible HTTP/1.1
 ```
 
-Allows the current user to take responsibility for this interruption. Only users in one of the responsible groups on this interruption can take responsibility for it.
+Allows the current user to take responsibility for this interruption. Only users in one of the responsible teams on this interruption can take responsibility for it.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `InterruptionViewSubmitResponsible` permission covering relevant resources.
 
 ***
 
@@ -147,7 +157,8 @@ GET /api/interruptions/{id}/responsible HTTP/1.1
 
 Gets the user that is currently responsible for this interruption.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `InterruptionViewSubmitResponsible` permission covering relevant resources.
 

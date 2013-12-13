@@ -14,7 +14,7 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -51,7 +51,7 @@ The following operations are supported:
 ***
 
 ```http
-GET /api/certificates{?skip} HTTP/1.1
+GET ~/api/certificates{?skip} HTTP/1.1
 ```
 
 Lists all of the X509 certificates in the current Octopus installation.
@@ -61,7 +61,7 @@ The response will be a collection of resources. This query uses pagination, so a
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `MachineEdit` permission covering relevant resources.
 
 ***
 
@@ -71,20 +71,21 @@ GET /api/certificates/{id} HTTP/1.1
 
 Gets a certificate by ID.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `MachineEdit` permission covering relevant resources.
 
 ***
 
 ```http
-POST /api/certificates/{id} HTTP/1.1
+GET /api/certificates/{id}/public-cer HTTP/1.1
 ```
 
-Regenerates a certificate by ID
+Downloads the public portion of the certificate in .cer format
 
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `MachineEdit` permission covering relevant resources.
 

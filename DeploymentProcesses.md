@@ -14,7 +14,7 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -32,12 +32,12 @@
    <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
   </tr>
   <tr>
-   <td><strong>OwnerId</strong></td>
+   <td><strong>ProjectId</strong></td>
    <td></td>
    <td></td>
   </tr>
   <tr>
-   <td><strong>Steps</strong></td>
+   <td><strong>[[Steps|DeploymentSteps]]</strong></td>
    <td></td>
    <td></td>
   </tr>
@@ -56,9 +56,10 @@ GET /api/deploymentprocesses/{id} HTTP/1.1
 
 Gets a deployment process by ID.
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProcessView` permission covering relevant projects.
 
 ***
 
@@ -68,7 +69,8 @@ PUT /api/deploymentprocesses/{id} HTTP/1.1
 
 Modifies a deployment process. Only allowed for deployment processes owned by a project (cannot be used to change the deployment process owned by a release).
 
-Note:
+Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProcessEdit` permission covering relevant resources.
 

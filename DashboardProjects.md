@@ -14,7 +14,7 @@
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -38,6 +38,11 @@
   </tr>
   <tr>
    <td><strong>ProjectGroupId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>Slug</strong></td>
    <td></td>
    <td></td>
   </tr>

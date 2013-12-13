@@ -6,7 +6,7 @@ Events are automatically created when significant actions take place within Octo
 
 ```javascript
 {
-  "Id": "Events-1234",
+  "Id": "Events-123",
   "RelatedDocumentIds": [
     "DeploymentEnvironments-123",
     "machines-17"
@@ -14,7 +14,7 @@ Events are automatically created when significant actions take place within Octo
   "Category": "Created",
   "UserId": "users-123",
   "Username": "john.smith",
-  "Occurred": "2013-09-05T01:38:17.1047237+00:00",
+  "Occurred": "2013-12-13T02:25:47.728363+00:00",
   "Message": "Machine My Machine was created",
   "MessageHtml": "Machine <a href='/r/machines-17'>My Machine</a> was created",
   "MessageReferences": [
@@ -26,10 +26,10 @@ Events are automatically created when significant actions take place within Octo
   ],
   "Comments": null,
   "Details": null,
-  "LastModifiedOn": "2013-09-05T01:38:17.1204044+00:00",
+  "LastModifiedOn": "2013-12-13T02:25:47.7403418+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
-    "Self": "/api/environments/Events-1234"
+    "Self": {}
   }
 }
 ```
@@ -48,7 +48,7 @@ Events are automatically created when significant actions take place within Octo
   <tr>
    <td><strong>Id</strong></td>
    <td></td>
-   <td>A unique ID for this resource.</td>
+   <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
    <td><strong>Category</strong></td>
@@ -63,7 +63,7 @@ Events are automatically created when significant actions take place within Octo
   <tr>
    <td><strong>Details</strong></td>
    <td></td>
-   <td>The details of the event. For events representing a modification to a document this will provide a HTML-formatted diff of the original and new document.<br/>Not included in query results; you must fetch the resource directly by following the 'Self' link</td>
+   <td>The details of the event. For events representing a modification to a document this will provide a HTML-formatted diff of the original and new document.</td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -133,12 +133,12 @@ Gets a single event by ID.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `EventView` permission covering relevant projects and environments.
 
 ***
 
 ```http
-GET /api/events{?skip,regarding,user} HTTP/1.1
+GET ~/api/events{?skip,regarding,user} HTTP/1.1
 ```
 
 List all of the the audit events collected to date. Events can be filtered by the documents they are regarding, or the user ID that the event was created by. Events will be ordered by the date of the event, descending.
@@ -148,5 +148,5 @@ The response will be a collection of resources. This query uses pagination, so a
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
+ - Access is restricted to users in teams with `EventView` permission covering relevant resources.
 
