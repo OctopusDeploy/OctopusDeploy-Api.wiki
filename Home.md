@@ -1,8 +1,6 @@
-[Octopus Deploy](http://octopusdeploy.com/) is a user-friendly automated deployment tool for .NET developers. This GitHub repository exists to provide documentation for the upcoming **Octopus Deploy 2.0** HTTP API. 
+[Octopus Deploy](http://octopusdeploy.com/) is a user-friendly automated deployment tool for .NET developers. This GitHub repository exists to provide documentation for the **Octopus Deploy 2.0** HTTP API. 
 
-For Octopus Deploy 2.0, we're making a lot of changes and improvements to the API, and our goal is to make the Octopus user interface API driven. When we first built the API for Octopus Deploy, it didn't come with documentation. The goal of this GitHub repository is to document the API from the start. 
-
-**To be clear, this is documentation for an upcoming, unreleased version of the API. While many of the concepts in this documentation also apply to the current API, some parts won't.**
+In Octopus Deploy 2.0, we've made a lot of changes and improvements to the API, and our goal is to make the Octopus user interface API driven. When we first built the API for Octopus Deploy, it didn't come with documentation. The goal of this GitHub repository is to document the API from the start. 
 
 ### Jumping in
 
@@ -14,12 +12,12 @@ You'll need an API key to access the API. You can get your API key from your pro
 
 ### Design goals
 
-When building this new API, we will keep the following goals in mind:
+When building this new API, we worked with the following goals in mind:
 
 1. To be friendly and easy to figure out
 2. To be [hypermedia driven](http://en.wikipedia.org/wiki/HATEOAS), using links and the occasional [URI template](http://tools.ietf.org/html/rfc6570) ([read more](https://github.com/OctopusDeploy/OctopusDeploy-Api/blob/master/sections/links.md))
-3. To have the HTML user inteface for the Octopus web portal dogfood the API
-4. To have a nice client library for .NET available via NuGet
+3. To have the HTML user interface for Octopus consume the API - this means that _anything_ you can do via the application can also be done via the API
+4. To have a nice [client library](http://www.nudoq.org/#!/Projects/Octopus.Client) for .NET [available via NuGet](http://www.nuget.org/packages/Octopus.Client/)
 
 ### Learning more
 
