@@ -15,7 +15,7 @@ You'll need an API key to access the API. You can get your API key from your pro
 When building this new API, we worked with the following goals in mind:
 
 1. To be friendly and easy to figure out
-2. To be [hypermedia driven](http://en.wikipedia.org/wiki/HATEOAS), using links and the occasional [URI template](http://tools.ietf.org/html/rfc6570) ([read more](https://github.com/OctopusDeploy/OctopusDeploy-Api/blob/master/sections/links.md))
+2. To be [hypermedia driven](http://en.wikipedia.org/wiki/HATEOAS), using links and the occasional [URI template](http://tools.ietf.org/html/rfc6570) ([read more](https://github.com/OctopusDeploy/OctopusDeploy-Api/wiki/Links))
 3. To have the HTML user interface for Octopus consume the API - this means that _anything_ you can do via the application can also be done via the API
 4. To have a nice [client library](http://www.nudoq.org/#!/Projects/Octopus.Client) for .NET [available via NuGet](http://www.nuget.org/packages/Octopus.Client/)
 
