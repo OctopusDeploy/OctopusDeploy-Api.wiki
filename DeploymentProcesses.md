@@ -1,4 +1,3 @@
-
 ### Properties
 
 <table>
@@ -63,7 +62,7 @@ Notes:
 ***
 
 ```http
-POST /api/deploymentprocesses/{id} HTTP/1.1
+PUT /api/deploymentprocesses/{id} HTTP/1.1
 ```
 
 Modifies a deployment process. Only allowed for deployment processes owned by a project (cannot be used to change the deployment process owned by a release).
