@@ -18,7 +18,7 @@
   </tr>
   <tr>
    <td><strong>FeedUri</strong></td>
-   <td>POST, PUT (required)</td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
@@ -34,15 +34,16 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
-   <td>POST, PUT (required)</td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
-   <td><strong>NewPassword</strong></td>
+   <td><strong>Password</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>
@@ -127,6 +128,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
+ - The built-in feed cannot be modified or deleted.
  - The feed password can be changed using the `NewPassword` property.
 
 ***
@@ -143,4 +145,5 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
+ - The built-in feed cannot be modified or deleted.
 

@@ -41,7 +41,8 @@ Artifacts are files like documents and test results that may be stored
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>RelatedDocumentIds</strong></td>
@@ -51,7 +52,8 @@ Artifacts are files like documents and test results that may be stored
   <tr>
    <td><strong>Source</strong></td>
    <td></td>
-   <td>A short summary of the source of this attachment. This will typically be the name of a step/machine, or 
+   <td>A short summary of the source of this attachment. This will typically be the name of a step/machine,
+            or
             "Uploaded by [username]" if the attachment was uploaded by a person.</td>
   </tr>
  </tbody>
@@ -101,7 +103,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ArtifactCreate` permission covering relevant projects and environments.
- - Project and environment ids can be included in `RelatedDocumentIds` if permission to access the resource is restricted.
+ - Project and environment IDs can be included in `RelatedDocumentIds` if permission to access the resource is restricted.
 
 ***
 
@@ -115,7 +117,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ArtifactEdit` permission covering relevant projects and environments.
- - Project and environment ids can be included in `RelatedDocumentIds` if permission to access the resource is restricted.
+ - Project and environment IDs can be included in `RelatedDocumentIds` if permission to access the resource is restricted.
 
 ***
 

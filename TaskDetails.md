@@ -34,7 +34,8 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Progress</strong></td>

@@ -39,7 +39,8 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>NextVersionIncrement</strong></td>
@@ -48,6 +49,11 @@
   </tr>
   <tr>
    <td><strong>Packages</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>VersioningPackageStepName</strong></td>
    <td></td>
    <td></td>
   </tr>

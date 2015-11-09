@@ -17,9 +17,15 @@ A standalone variable set that can be included in projects where required.
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
+   <td><strong>ContentType</strong></td>
+   <td>POST</td>
+   <td>Describes the purpose of the variable set. Clients can use this to offer an editing experience
+            appropriately.</td>
+  </tr>
+  <tr>
    <td><strong>Description</strong></td>
    <td>POST, PUT</td>
-   <td>A description of this variable set that explains the purpose of 
+   <td>A description of this variable set that explains the purpose of
             the variable set to other users. This field may contain markdown.</td>
   </tr>
   <tr>
@@ -35,7 +41,8 @@ A standalone variable set that can be included in projects where required.
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
@@ -72,7 +79,7 @@ Notes:
 ***
 
 ```http
-GET ~/api/libraryvariablesets{?skip} HTTP/1.1
+GET ~/api/libraryvariablesets{?skip,contentType} HTTP/1.1
 ```
 
 Lists all of the library variable sets in the current Octopus installation. The results will be sorted alphabetically by name.

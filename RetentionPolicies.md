@@ -1,4 +1,4 @@
-
+_Retention Policies have been moved to Lifecycles in Octopus 2.6_
 
 ### Properties
 
@@ -39,7 +39,8 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>

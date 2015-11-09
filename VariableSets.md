@@ -29,7 +29,8 @@ Represents a collection of variables that is attached to a document.
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>OwnerId</strong></td>
@@ -45,6 +46,11 @@ Represents a collection of variables that is attached to a document.
    <td><strong>[[Variables|Variables]]</strong></td>
    <td></td>
    <td>Gets the collection of variables.</td>
+  </tr>
+  <tr>
+   <td><strong>Version</strong></td>
+   <td></td>
+   <td>The version number.</td>
   </tr>
  </tbody>
 </table>
@@ -87,7 +93,7 @@ Notes:
 GET /api/variables/names HTTP/1.1
 ```
 
-List the names of existing variables in the specified project.
+List the names of variables that can be used in deployment actions. If a project is specified, this will include variables in that project.
 
 Notes:
 

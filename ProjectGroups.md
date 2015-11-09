@@ -1,4 +1,5 @@
-Project groups are used to organize collections of related projects. For example, a customer may have a project group named 
+Project groups are used to organize collections of related projects. For example, a customer may have a project
+            group named
             "Corporate Website" containing three seperate projects. Project groups affect retention policies and permissions.
 
 ### Properties
@@ -18,10 +19,15 @@ Project groups are used to organize collections of related projects. For example
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
+   <td><strong>Description</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>EnvironmentIds</strong></td>
    <td>POST, PUT</td>
    <td>A collection of environment ID's. If this collection is empty, projects in this group can be deployed
-            to any environment. If the collection is non-empty, then projects in the group are limited to only deploying to the 
+            to any environment. If the collection is non-empty, then projects in the group are limited to only deploying to the
             environments listed in this collection.</td>
   </tr>
   <tr>
@@ -37,7 +43,8 @@ Project groups are used to organize collections of related projects. For example
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
@@ -102,7 +109,7 @@ Notes:
 ***
 
 ```http
-GET ~/api/projectgroups/{id}/projects HTTP/1.1
+GET ~/api/projectgroups/{id}/projects{?skip} HTTP/1.1
 ```
 
 Lists all of the projects that belong to the given project group.

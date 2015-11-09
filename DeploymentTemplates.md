@@ -27,6 +27,11 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>IsLibraryVariableSetModified</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>IsVariableSetModified</strong></td>
    <td></td>
    <td></td>
@@ -44,7 +49,8 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>PromoteTo</strong></td>

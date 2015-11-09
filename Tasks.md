@@ -122,6 +122,16 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
    <td>The time at which the task was queued.</td>
   </tr>
   <tr>
+   <td><strong>ServerNode</strong></td>
+   <td></td>
+   <td>Gets the ID of the Octopus server that created and will control this task.</td>
+  </tr>
+  <tr>
+   <td><strong>StartTime</strong></td>
+   <td></td>
+   <td>The time at which the task started executing.</td>
+  </tr>
+  <tr>
    <td><strong>State</strong></td>
    <td></td>
    <td>The current state of the task.</td>
@@ -175,7 +185,20 @@ Notes:
 ***
 
 ```http
-GET ~/api/tasks{?skip} HTTP/1.1
+GET /api/tasks/{id}/queued-behind HTTP/1.1
+```
+
+Gets a list of tasks that this task is currently queued behind.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `TaskView` permission covering relevant resources.
+
+***
+
+```http
+GET ~/api/tasks{?skip,active,environment,project,name,node,running} HTTP/1.1
 ```
 
 Lists all of the tasks in the current Octopus installation. The results will be sorted from newest to oldest.
@@ -225,6 +248,8 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `TaskCreate` permission covering relevant projects and environments.
- - The task name must be one of: Backup, Health, Retention, Upgrade, TestEmail
+ - The task name must be one of: Backup, Health, Retention, Upgrade, TestEmail, AdHocScript, UpdateCalamari
+ - Task arguments will bet set.
  - Health check tasks require EnvironmentView and MachineEdit permissions in the environments being checked; all others require administrator permission.
+ - The TaskQueue will short circut the default delay between popping the next task off the queue.
 

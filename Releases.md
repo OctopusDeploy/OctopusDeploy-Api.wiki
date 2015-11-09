@@ -22,6 +22,11 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>ChannelId</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>LastModifiedBy</strong></td>
    <td></td>
    <td>The username of the user who last modified this resource.</td>
@@ -40,7 +45,8 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>ProjectDeploymentProcessSnapshotId</strong></td>
@@ -164,8 +170,10 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ReleaseCreate` permission covering relevant projects.
+ - If missing, sets the ChannelId for a release to the available project channel if only one is available.
  - You must set the `ProjectId` field to a valid project. A snapshot of the deployment process and variables will be created.
  - A version must be specified for every included NuGet package.
+ - Ensures that any packages selected dont violate the configured package rules set up for the selected channel. 
 
 ***
 
@@ -179,7 +187,9 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ReleaseEdit` permission covering relevant projects.
+ - Checks that a modified channel will not result in steps being skipped that previously ran.
  - A version must be specified for every included NuGet package.
+ - Ensures that any packages selected dont violate the configured package rules set up for the selected channel. 
 
 ***
 

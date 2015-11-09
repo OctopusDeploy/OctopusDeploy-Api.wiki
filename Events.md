@@ -1,5 +1,7 @@
-Events are automatically created when significant actions take place within Octopus by users. Examples are adding environments, modifying projects, 
-            deploying releases, cancelling tasks, and so on. Events can be used to provide an audit trail of what has happened in the system. The HTTP API *cannot*
+Events are automatically created when significant actions take place within Octopus by users. Examples are adding
+            environments, modifying projects,
+            deploying releases, cancelling tasks, and so on. Events can be used to provide an audit trail of what has happened
+            in the system. The HTTP API *cannot*
             be used to add, modify or delete events.
 
 ### Example
@@ -14,7 +16,8 @@ Events are automatically created when significant actions take place within Octo
   "Category": "Created",
   "UserId": "users-123",
   "Username": "john.smith",
-  "Occurred": "2013-12-13T02:25:47.728363+00:00",
+  "IdentityEstablishedWith": "Command-line or tools",
+  "Occurred": "2015-11-09T03:44:30.5872146+00:00",
   "Message": "Machine My Machine was created",
   "MessageHtml": "Machine <a href='/r/machines-17'>My Machine</a> was created",
   "MessageReferences": [
@@ -26,7 +29,7 @@ Events are automatically created when significant actions take place within Octo
   ],
   "Comments": null,
   "Details": null,
-  "LastModifiedOn": "2013-12-13T02:25:47.7403418+00:00",
+  "LastModifiedOn": "2015-11-09T03:44:30.6422308+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": {}
@@ -63,7 +66,14 @@ Events are automatically created when significant actions take place within Octo
   <tr>
    <td><strong>Details</strong></td>
    <td></td>
-   <td>The details of the event. For events representing a modification to a document this will provide a HTML-formatted diff of the original and new document.</td>
+   <td>The details of the event. For events representing a modification to a document this will provide a
+            HTML-formatted diff of the original and new document.</td>
+  </tr>
+  <tr>
+   <td><strong>IdentityEstablishedWith</strong></td>
+   <td></td>
+   <td>A description of how the user performing the event
+            identified themselves to Octopus.</td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -78,7 +88,8 @@ Events are automatically created when significant actions take place within Octo
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Message</strong></td>
@@ -103,7 +114,8 @@ Events are automatically created when significant actions take place within Octo
   <tr>
    <td><strong>RelatedDocumentIds</strong></td>
    <td></td>
-   <td>A collection of document ID's that this event relates to. Note that the document ID's may no longer exist.</td>
+   <td>A collection of document ID's that this event relates to. Note that the document ID's may no longer
+            exist.</td>
   </tr>
   <tr>
    <td><strong>UserId</strong></td>
@@ -138,7 +150,7 @@ Notes:
 ***
 
 ```http
-GET ~/api/events{?skip,regarding,user} HTTP/1.1
+GET ~/api/events{?skip,regarding,user,from,to} HTTP/1.1
 ```
 
 List all of the the audit events collected to date. Events can be filtered by the documents they are regarding, or the user ID that the event was created by. Events will be ordered by the date of the event, descending.

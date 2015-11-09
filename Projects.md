@@ -17,6 +17,16 @@ Represents a project.
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
+   <td><strong>AutoCreateRelease</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>DefaultToSkipIfAlreadyInstalled</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>DeploymentProcessId</strong></td>
    <td></td>
    <td></td>
@@ -49,9 +59,15 @@ Represents a project.
    <td>The date/time that this resource was last modified.</td>
   </tr>
   <tr>
+   <td><strong>LifecycleId</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
@@ -64,6 +80,11 @@ Represents a project.
    <td></td>
   </tr>
   <tr>
+   <td><strong>[[ReleaseCreationStrategy|ReleaseCreationStrategies]]</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Slug</strong></td>
    <td></td>
    <td></td>
@@ -71,6 +92,11 @@ Represents a project.
   <tr>
    <td><strong>VariableSetId</strong></td>
    <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>[[VersioningStrategy|VersioningStrategies]]</strong></td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
  </tbody>
@@ -83,7 +109,22 @@ The following operations are supported:
 ***
 
 ```http
-GET ~/api/projectgroups/{id}/projects HTTP/1.1
+GET ~/api/projects/{id}/channels HTTP/1.1
+```
+
+Lists all the channels for the given project
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProcessView` permission covering relevant projects.
+
+***
+
+```http
+GET ~/api/projectgroups/{id}/projects{?skip} HTTP/1.1
 ```
 
 Lists all of the projects that belong to the given project group.
@@ -127,6 +168,45 @@ Notes:
 ***
 
 ```http
+GET /api/projects/{id}/logo HTTP/1.1
+```
+
+Gets the logo associated with the project.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectView` permission covering relevant resources.
+
+***
+
+```http
+POST /api/projects/{id}/logo HTTP/1.1
+```
+
+Updates the logo associated with the project.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectEdit` permission covering relevant resources.
+
+***
+
+```http
+PUT /api/projects/{id}/logo HTTP/1.1
+```
+
+Updates the logo associated with the project.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProjectEdit` permission covering relevant resources.
+
+***
+
+```http
 GET ~/api/projects{?skip} HTTP/1.1
 ```
 
@@ -154,6 +234,10 @@ Notes:
  - Included library variable sets must be specified at most once.
  - This resource can have variables associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the variables.
  - This resource will have a deployment process associated with it. After creating the resource, you can check the links on the created resource for a link to retrieve the deployment process.
+ - If an existing project ID is provided in the `clone` parameter, variables and deployment process steps will be copied from it.
+ - This resource will have a default channel associated to it.
+ - A versioning strategy can be provided to override the built-in default.
+ - A release creation strategy can be specified to allow automatic release creation when a NuGet package is pushed to the built-in repository.
 
 ***
 
@@ -167,6 +251,9 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ProjectEdit` permission covering relevant projects.
+ - Included library variable sets must be specified at most once.
+ - A release creation strategy can be specified to allow automatic release creation when a NuGet package is pushed to the built-in repository.
+ - A versioning strategy can be provided to override the built-in default.
 
 ***
 
@@ -182,19 +269,6 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ProjectDelete` permission covering relevant projects.
-
-***
-
-```http
-GET /api/projects/pulse HTTP/1.1
-```
-
-Gets information about the most significant recent deployments of the specified projects.
-
-Notes:
-
- - Users must be authenticated with an API key to perform this action.
- - Access is restricted to users in teams with `DeploymentView` permission covering relevant resources.
 
 ***
 

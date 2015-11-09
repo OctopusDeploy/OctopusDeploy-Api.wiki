@@ -34,10 +34,21 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>NuGetFeedId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>NuGetPackageId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>PackageSizeBytes</strong></td>
    <td></td>
    <td></td>
   </tr>
@@ -94,4 +105,70 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `FeedView` permission.
+
+***
+
+```http
+GET /api/packages HTTP/1.1
+```
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `FeedView` permission.
+
+***
+
+```http
+GET /api/packages/{id} HTTP/1.1
+```
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `FeedView` permission.
+
+***
+
+```http
+DELETE /api/packages/bulk HTTP/1.1
+```
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - The user must have the `BuiltInFeedAdminister` permission covering all projects that use the package.
+
+***
+
+```http
+DELETE /api/packages/{id} HTTP/1.1
+```
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - The user must have the `BuiltInFeedAdminister` permission covering all projects that use the package.
+
+***
+
+```http
+GET /api/packages/{id}/raw HTTP/1.1
+```
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - The user must have the `BuiltInFeedDownload` permission covering all projects that use the package.
+
+***
+
+```http
+POST /api/packages/raw HTTP/1.1
+```
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `BuiltInFeedPush` permission covering relevant resources.
 

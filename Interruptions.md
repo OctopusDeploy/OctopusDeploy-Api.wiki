@@ -20,7 +20,8 @@ An interruption is a request by a process running in the Octopus server for
   <tr>
    <td><strong>CanTakeResponsibility</strong></td>
    <td></td>
-   <td>A value indicating whether the current user has permissions to take responsibility for this interruption.</td>
+   <td>A value indicating whether the current user has permissions to take responsibility for this
+            interruption.</td>
   </tr>
   <tr>
    <td><strong>CorrelationId</strong></td>
@@ -61,7 +62,8 @@ An interruption is a request by a process running in the Octopus server for
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>RelatedDocumentIds</strong></td>

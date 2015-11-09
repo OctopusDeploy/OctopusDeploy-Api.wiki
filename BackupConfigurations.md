@@ -49,11 +49,17 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>NextDue</strong></td>
    <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>Retention</strong></td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>

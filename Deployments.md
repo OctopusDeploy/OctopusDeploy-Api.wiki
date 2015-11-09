@@ -27,12 +27,27 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>DeploymentProcessId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>EnvironmentId</strong></td>
    <td>POST (required)</td>
    <td></td>
   </tr>
   <tr>
    <td><strong>ForcePackageDownload</strong></td>
+   <td>POST</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>ForcePackageRedeployment</strong></td>
+   <td>POST</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>FormValues</strong></td>
    <td>POST</td>
    <td></td>
   </tr>
@@ -49,7 +64,13 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
+  </tr>
+  <tr>
+   <td><strong>ManifestVariableSetId</strong></td>
+   <td></td>
+   <td></td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
@@ -62,6 +83,12 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>QueueTime</strong></td>
+   <td></td>
+   <td>If set this time will be the used to schedule the deployment to a later time, null is assumed to mean the time will
+            be executed immediately.</td>
+  </tr>
+  <tr>
    <td><strong>ReleaseId</strong></td>
    <td>POST (required)</td>
    <td></td>
@@ -70,6 +97,13 @@
    <td><strong>SkipActions</strong></td>
    <td>POST</td>
    <td></td>
+  </tr>
+  <tr>
+   <td><strong>SpecificMachineIds</strong></td>
+   <td>POST</td>
+   <td>A collection of machines in the target environment
+            that should be deployed to. If the collection is
+            empty, all enabled machines are deployed.</td>
   </tr>
   <tr>
    <td><strong>TaskId</strong></td>
@@ -93,7 +127,7 @@ The following operations are supported:
 ***
 
 ```http
-GET ~/api/deployments{?skip,projects,environments} HTTP/1.1
+GET ~/api/deployments{?skip,take,projects,environments,taskState} HTTP/1.1
 ```
 
 Lists all of the deployments in the current Octopus installation, from projects, releases and environments accessible by the current user. The results will be sorted from most recent to least recent deployment.
@@ -131,6 +165,21 @@ Notes:
  - Users must be authenticated with an API key to perform this action.
  - The deployment will be executed in the background using a task. You can fetch the task and monitor the progress of the deployment by following the `Task` link returned by the created deployment.
  - Access is restricted to users in teams with `DeploymentCreate` permission covering relevant projects and environments.
+
+***
+
+```http
+DELETE /api/deployments/{id} HTTP/1.1
+```
+
+Deletes a deployment.
+
+The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `DeploymentDelete` permission.
 
 ***
 

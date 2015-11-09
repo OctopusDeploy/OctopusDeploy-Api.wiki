@@ -30,13 +30,19 @@ Summarizes the permissions assigned to a user via their
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Permissions</strong></td>
    <td></td>
    <td>Lists individual permissions granted, including restrictions where
             applicable.</td>
+  </tr>
+  <tr>
+   <td><strong>Teams</strong></td>
+   <td></td>
+   <td>Gets the teams that the user is a member of.</td>
   </tr>
  </tbody>
 </table>

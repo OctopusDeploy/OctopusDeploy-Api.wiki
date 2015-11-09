@@ -17,11 +17,6 @@
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
-   <td><strong>ApiKey</strong></td>
-   <td></td>
-   <td></td>
-  </tr>
-  <tr>
    <td><strong>DisplayName</strong></td>
    <td>POST, PUT (required)</td>
    <td></td>
@@ -40,6 +35,11 @@
    <td><strong>IsRequestor</strong></td>
    <td></td>
    <td>A value indicating whether this user resource represents the user who requested it.</td>
+  </tr>
+  <tr>
+   <td><strong>IsService</strong></td>
+   <td>POST</td>
+   <td></td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -165,18 +165,6 @@ Notes:
  - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
  - You cannot delete your own account.
-
-***
-
-```http
-POST /api/users/{id}/reset-apikey HTTP/1.1
-```
-
-Resets the API key of a user to a generated value.
-
-Note:
-
- - Users must be authenticated with an API key to perform this action.
 
 ***
 

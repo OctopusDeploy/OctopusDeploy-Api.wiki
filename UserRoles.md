@@ -17,8 +17,18 @@ A role played by users.
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
-   <td><strong>Description</strong></td>
+   <td><strong>CanBeDeleted</strong></td>
    <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>Description</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>GrantedPermissions</strong></td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
@@ -34,11 +44,12 @@ A role played by users.
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
-   <td></td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
@@ -57,6 +68,19 @@ A role played by users.
 ### Operations
 
 The following operations are supported:
+
+***
+
+```http
+GET /api/permissions/all HTTP/1.1
+```
+
+Gets a dictionary of available permissions and their descriptions and restrictions
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `UserRoleView` permission.
 
 ***
 
@@ -100,4 +124,47 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `UserRoleView` permission.
+
+***
+
+```http
+POST /api/userroles HTTP/1.1
+```
+
+Creates a custom user role definition.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `UserRoleEdit` permission.
+
+***
+
+```http
+PUT /api/userroles/{id} HTTP/1.1
+```
+
+Modifies an existing user role definition.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `UserRoleEdit` permission.
+ - The built-in system administrator role can't be edited.
+
+***
+
+```http
+DELETE /api/userroles/{id} HTTP/1.1
+```
+
+Deletes an existing user role.
+
+The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `UserRoleEdit` permission.
+ - The built-in teams cannot be deleted.
 

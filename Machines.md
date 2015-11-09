@@ -17,13 +17,18 @@
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
-   <td><strong>CommunicationStyle</strong></td>
+   <td><strong>[[Endpoint|Endpoints]]</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
    <td><strong>EnvironmentIds</strong></td>
    <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>HasLatestCalamari</strong></td>
+   <td></td>
    <td></td>
   </tr>
   <tr>
@@ -44,20 +49,16 @@
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
-   <td>POST, PUT (required)</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td><strong>Roles</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
-   <td><strong>Squid</strong></td>
+   <td><strong>Roles</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>
@@ -101,8 +102,23 @@ The response will be a collection of resources. This query uses pagination, so a
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Access is restricted to users in teams with `EnvironmentView` permission covering relevant environments.
- - Access is restricted to users in teams with `MachineView` permission covering relevant environments.
+ - Users must have the 'MachineView' permission in at least one environment for each machine.
+
+***
+
+```http
+GET /api/machines/all HTTP/1.1
+```
+
+Lists all of the machines in the current Octopus installation. The results will be sorted alphabetically by name.
+
+The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Users must have the 'MachineView' permission in at least one environment for each machine.
+ - Filter machines by thumbprint
 
 ***
 
@@ -116,6 +132,19 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Users must have the 'MachineView' permission in at least one environment for each machine.
+
+***
+
+```http
+GET /api/machines/{id}/connection HTTP/1.1
+```
+
+Get the status of the network connection between the Octopus server and a machine.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `MachineView` permission covering relevant resources.
 
 ***
 
@@ -144,7 +173,8 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Users must have the 'MachineCreate' permission in at least one environment for each machine.
- - If the machine duplicates an existing machine's `Thumbprint` or `SQUID`, the caller must have `MachineEdit` permission to the duplicated machine.
+ - Several communication-related properties including CommunicationStyle, Uri and Thumbprint have moved from the root Machine resource to the Endpoint property. The obsolete resource format is still supported for 2.x compatibility but will be removed in 3.x - new code should use Endpoint.
+ - If the machine uses an Account to configure its endpoint, the account must be accessible in all of the Machine's environments
  - Communications will be reconfigured so that the machine can connect to the server.
 
 ***
@@ -159,8 +189,8 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Users must have the 'MachineEdit' permission in at least one environment for each machine.
- - If the machine duplicates an existing machine's `Thumbprint` or `SQUID`, the caller must have `MachineEdit` permission to the duplicated machine.
- - If the machine's SQUID is not supplied, the Octopus server will discover it automatically.
+ - Several communication-related properties including CommunicationStyle, Uri and Thumbprint have moved from the root Machine resource to the Endpoint property. The obsolete resource format is still supported for 2.x compatibility but will be removed in 3.x - new code should use Endpoint.
+ - If the machine uses an Account to configure its endpoint, the account must be accessible in all of the Machine's environments
  - Communications will be reconfigured so that the machine can connect to the server.
 
 ***
@@ -186,19 +216,6 @@ GET /api/machines/discover HTTP/1.1
 ```
 
 Interrogate a machine for communication details so that it may be added to the installation.
-
-Notes:
-
- - Users must be authenticated with an API key to perform this action.
- - Access is restricted to users in teams with `MachineView` permission covering relevant resources.
-
-***
-
-```http
-GET /api/machines/{id}/connection HTTP/1.1
-```
-
-Get the status of the network connection between the Octopus server and a machine.
 
 Notes:
 

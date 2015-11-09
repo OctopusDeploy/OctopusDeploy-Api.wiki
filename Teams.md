@@ -47,6 +47,11 @@ A group of users that can be assigned to roles in projects and environments.
             the team can exercise its roles in all environments.</td>
   </tr>
   <tr>
+   <td><strong>ExternalSecurityGroups</strong></td>
+   <td>POST, PUT</td>
+   <td>The externally-managed security groups (e.g., Active Directory groups) who belong to the team.</td>
+  </tr>
+  <tr>
    <td><strong>LastModifiedBy</strong></td>
    <td></td>
    <td>The username of the user who last modified this resource.</td>
@@ -59,7 +64,8 @@ A group of users that can be assigned to roles in projects and environments.
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>MemberUserIds</strong></td>

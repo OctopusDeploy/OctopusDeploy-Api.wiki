@@ -10,7 +10,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Description": "Our production (live) environment",
   "SortOrder": 4,
   "UseGuidedFailure": false,
-  "LastModifiedOn": "2013-12-13T02:25:47.7263632+00:00",
+  "LastModifiedOn": "2015-11-09T03:44:30.5842198+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": {},
@@ -38,7 +38,7 @@ Represents an environment. Environments are user-defined and map to real world d
   <tr>
    <td><strong>Description</strong></td>
    <td>POST, PUT</td>
-   <td>A short description of this environment that can be used to explain the purpose of 
+   <td>A short description of this environment that can be used to explain the purpose of
             the environment to other users. This field may contain markdown.</td>
   </tr>
   <tr>
@@ -54,17 +54,18 @@ Represents an environment. Environments are user-defined and map to real world d
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
-   <td>POST, PUT (required)</td>
+   <td>POST, PUT</td>
    <td>The name of this environment. This should be short, preferably 5-20 characters.</td>
   </tr>
   <tr>
    <td><strong>SortOrder</strong></td>
    <td>POST, PUT</td>
-   <td>A number indicating the priority of this environment in sort order. Environments with 
+   <td>A number indicating the priority of this environment in sort order. Environments with
             a lower sort order will appear in the UI before items with a higher sort order.</td>
   </tr>
   <tr>
@@ -137,8 +138,7 @@ The response will be a collection of resources. This query uses pagination, so a
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Access is restricted to users in teams with `EnvironmentView` permission covering relevant environments.
- - Access is restricted to users in teams with `MachineView` permission covering relevant environments.
+ - Users must have the 'MachineView' permission in at least one environment for each machine.
 
 ***
 

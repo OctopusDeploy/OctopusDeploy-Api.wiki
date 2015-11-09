@@ -1,3 +1,5 @@
+
+
 ### Properties
 
 <table>
@@ -25,9 +27,15 @@
    <td>The date/time that this resource was last modified.</td>
   </tr>
   <tr>
+   <td><strong>LastSnapshotId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>ProjectId</strong></td>
@@ -37,6 +45,11 @@
   <tr>
    <td><strong>[[Steps|DeploymentSteps]]</strong></td>
    <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>Version</strong></td>
+   <td> (required)</td>
    <td></td>
   </tr>
  </tbody>
