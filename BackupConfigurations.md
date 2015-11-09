@@ -1,4 +1,4 @@
-
+*This API was deprecated in Octopus 3.0 following the [move to SQL Server](https://octopus.com/blog/3.0-switching-to-sql) when the [backup strategy was changed](http://docs.octopusdeploy.com/display/OD/Backup+and+restore).*
 
 ### Properties
 
@@ -93,4 +93,3 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Only Octopus Administrators can perform this action.
-
