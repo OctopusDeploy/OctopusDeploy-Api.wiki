@@ -1,6 +1,8 @@
-[Octopus Deploy](http://octopusdeploy.com/) is a user-friendly automated deployment tool for .NET developers. This GitHub repository exists to provide documentation for the **Octopus Deploy 2.0** HTTP API. 
+[Octopus Deploy](http://octopus.com/) is a user-friendly automated deployment tool for .NET developers. This GitHub repository exists to provide documentation for the **Octopus Deploy** HTTP API. 
 
-In Octopus Deploy 2.0, we've made a lot of improvements to the API. While many of the concepts are the same and should be easy to migrate, it is important to note that _the Octopus 1.x and Octopus 2.x APIs are not compatible_.
+_Applies to Octopus Deploy 2.x and above_
+
+In Octopus Deploy 2.0, we made a lot of improvements to the API. While many of the concepts are the same and should be easy to migrate, it is important to note that _the Octopus 1.x and Octopus 2.x+ APIs are not compatible_.
 
 ### Jumping in
 
