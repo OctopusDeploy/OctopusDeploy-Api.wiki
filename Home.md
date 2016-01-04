@@ -4,6 +4,9 @@ _Applies to Octopus Deploy 2.x and above_
 
 In Octopus Deploy 2.0, we made a lot of improvements to the API. While many of the concepts are the same and should be easy to migrate, it is important to note that _the Octopus 1.x and Octopus 2.x+ APIs are not compatible_.
 
+### Samples
+
+Over time supporting customers we have been building up a series of samples using the Octopus API for different purposes. [Take a look at the code in this repository](https://github.com/OctopusDeploy/OctopusDeploy-Api) for samples in different languages.
 ### Jumping in
 
 The Octopus Deploy API is available at:
