@@ -34,7 +34,7 @@
 <td></td>
 </tr>
 <tr>
-<td><strong>RequiresPackagesToBeAcquired</strong></td>
+<td><strong>RequiresPackages<br>ToBeAcquired</strong></td>
 <td></td>
 <td></td>
 </tr>
