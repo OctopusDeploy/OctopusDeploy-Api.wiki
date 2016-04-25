@@ -45,7 +45,7 @@
 </tr>
 </table>
 <br>
-<div>
+<strong>Example</strong><br>
         string svrURL = "http://" + _octoSvr + "/api";
         var endpoint = new OctopusServerEndpoint(svrURL, _octoKey);
         var repository = new OctopusRepository(endpoint);
@@ -83,4 +83,3 @@
             DeploymentActionResource dar = new DeploymentActionResource();
 
         }
-</div>
