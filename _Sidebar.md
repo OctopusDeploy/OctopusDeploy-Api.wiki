@@ -25,6 +25,7 @@
    1. [[Defects|Defects]]
    1. [[DeploymentPreviews|DeploymentPreviews]]
    1. [[DeploymentProcesses|DeploymentProcesses]]
+   1. [[DeploymentSteps|DeploymentSteps]]
    1. [[Deployments|Deployments]]
    1. [[DeploymentTemplates|DeploymentTemplates]]
    1. [[Environments|Environments]]
