@@ -1,7 +1,45 @@
-Actions
-Condition
-ID
-Name
-Properties
-RequiresPackagesToBeAcquired
-StartTrigger
+
+<table>
+ <thead>
+  <tr>
+   <th>Name</th>
+   <th>Writeable</th>
+   <th>Description</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td><strong>Id</strong></td>
+   <td></td>
+   <td>A unique identifier for this resource.</td>
+  </tr>
+<tr>
+<td><strong>Actions</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Condition</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Properties</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>RequiresPackagesToBeAcquired</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>StartTrigger</strong></td>
+<td></td>
+<td></td>
+</tr>
