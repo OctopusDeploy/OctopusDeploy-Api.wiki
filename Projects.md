@@ -60,7 +60,7 @@ Represents a project.
   </tr>
   <tr>
    <td><strong>LifecycleId</strong></td>
-   <td>POST, PUT</td>
+   <td>POST, PUT (required)</td>
    <td></td>
   </tr>
   <tr>
