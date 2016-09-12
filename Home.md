@@ -7,6 +7,7 @@ In Octopus Deploy 2.0, we made a lot of improvements to the API. While many of t
 ### Samples
 
 Over time supporting customers we have been building up a series of samples using the Octopus API for different purposes. [Take a look at the code in this repository](https://github.com/OctopusDeploy/OctopusDeploy-Api) for samples in different languages.
+
 ### Jumping in
 
 The Octopus Deploy API is available at:
@@ -14,6 +15,14 @@ The Octopus Deploy API is available at:
     http://<your-octopus-installation>/api
 
 You'll need an API key to access the API. You can get your API key from your profile page on the Octopus web portal. This should be sent in the `X-Octopus-ApiKey` HTTP header, or in an `apikey` query string parameter. [[Learn more about authenticating|Authentication]].
+
+You can browse the API of our demo server by signing in as a Guest:
+
+   http://demo.octopus.com/api
+
+### Use your developer tools
+
+The best way to learn how to use the Octopus API is to watch how Octopus actually uses the API. Use your browser developer tool of choice and record the HTTP traffic between the Octopus UI and Server whilst performing an action you want to automate. This way you'll see the interaction between Octopus resources and the flow required to automate any Octopus activity!
 
 ### Design goals
 
