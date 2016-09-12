@@ -17,7 +17,7 @@
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
-   <td><strong>ActivityLog</strong></td>
+   <td><strong>ActivityLogs</strong></td>
    <td></td>
    <td></td>
   </tr>

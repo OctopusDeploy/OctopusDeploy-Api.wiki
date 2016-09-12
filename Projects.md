@@ -22,6 +22,11 @@ Represents a project.
    <td></td>
   </tr>
   <tr>
+   <td><strong>[[AutoDeployReleaseOverrides|AutoDeployReleaseOverrides]]</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>DefaultToSkipIfAlreadyInstalled</strong></td>
    <td>POST, PUT</td>
    <td></td>
@@ -75,6 +80,11 @@ Represents a project.
    <td></td>
   </tr>
   <tr>
+   <td><strong>ProjectConnectivityPolicy</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>ProjectGroupId</strong></td>
    <td>POST, PUT (required)</td>
    <td></td>
@@ -87,6 +97,16 @@ Represents a project.
   <tr>
    <td><strong>Slug</strong></td>
    <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>[[Templates|ActionTemplateParameters]]</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>TenantedDeploymentMode</strong></td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
@@ -114,7 +134,7 @@ GET ~/api/projects/{id}/channels HTTP/1.1
 
 Lists all the channels for the given project
 
-The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+The response will be a collection of resources. This query uses pagination, so a maximum of 2147483647 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
 Notes:
 
@@ -151,6 +171,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ProjectView` permission covering relevant projects.
+ - Filters the returned model by the specified `ids`. The ids can either be comma seperated or the `ids` parameter can be specfied multiple times.
 
 ***
 
@@ -218,6 +239,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ProjectView` permission covering relevant projects.
+ - Filters the returned model by the specified `ids`. The ids can either be comma seperated or the `ids` parameter can be specfied multiple times.
 
 ***
 
@@ -237,7 +259,7 @@ Notes:
  - If an existing project ID is provided in the `clone` parameter, variables and deployment process steps will be copied from it.
  - This resource will have a default channel associated to it.
  - A versioning strategy can be provided to override the built-in default.
- - A release creation strategy can be specified to allow automatic release creation when a NuGet package is pushed to the built-in repository.
+ - A release creation strategy can be specified to allow automatic release creation when a package is pushed to the built-in repository.
 
 ***
 
@@ -252,7 +274,8 @@ Notes:
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ProjectEdit` permission covering relevant projects.
  - Included library variable sets must be specified at most once.
- - A release creation strategy can be specified to allow automatic release creation when a NuGet package is pushed to the built-in repository.
+ - This resource will have a default channel associated to it.
+ - A release creation strategy can be specified to allow automatic release creation when a package is pushed to the built-in repository.
  - A versioning strategy can be provided to override the built-in default.
 
 ***
@@ -269,6 +292,20 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ProjectDelete` permission covering relevant projects.
+***
+
+```http
+GET ~/api/projects/{id}/triggers HTTP/1.1
+```
+
+Lists all the project triggers for the given project
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 2147483647 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProcessView` permission covering relevant projects.
 
 ***
 

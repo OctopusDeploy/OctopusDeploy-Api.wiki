@@ -1,4 +1,4 @@
-_Added in Octopus 3.2_
+
 
 ### Properties
 
@@ -62,6 +62,11 @@ _Added in Octopus 3.2_
    <td>POST, PUT</td>
    <td></td>
   </tr>
+  <tr>
+   <td><strong>TenantTags</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
  </tbody>
 </table>
 
@@ -85,12 +90,28 @@ Notes:
 ***
 
 ```http
+GET ~/api/channels/{id}/releases{?skip} HTTP/1.1
+```
+
+Lists all of the releases that belong to the given channel. Releases will be ordered from most recent to least recent.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProcessView` permission covering relevant projects.
+ - Access is restricted to users in teams with `ReleaseView` permission covering relevant projects.
+
+***
+
+```http
 GET ~/api/projects/{id}/channels HTTP/1.1
 ```
 
 Lists all the channels for the given project
 
-The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+The response will be a collection of resources. This query uses pagination, so a maximum of 2147483647 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
 Notes:
 

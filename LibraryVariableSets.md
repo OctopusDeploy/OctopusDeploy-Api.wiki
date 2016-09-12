@@ -50,6 +50,11 @@ A standalone variable set that can be included in projects where required.
    <td>The name of this variable set. This should be short, preferably 5-20 characters.</td>
   </tr>
   <tr>
+   <td><strong>[[Templates|ActionTemplateParameters]]</strong></td>
+   <td></td>
+   <td>Gets the variable templates.</td>
+  </tr>
+  <tr>
    <td><strong>VariableSetId</strong></td>
    <td></td>
    <td>The id of the associated variable set.</td>
@@ -67,19 +72,20 @@ The following operations are supported:
 GET /api/libraryvariablesets/all HTTP/1.1
 ```
 
-Lists all the library variable sets in the Octopus Deploy installation.
+Lists all the library variable sets in the Octopus Deploy installation. The results will be sorted alphabetically by name.
 
 The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
 
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Filters the returned model by the specified `ids`. The ids can either be comma seperated or the `ids` parameter can be specfied multiple times.
  - Access is restricted to users in teams with `LibraryVariableSetView` permission.
 
 ***
 
 ```http
-GET ~/api/libraryvariablesets{?skip,contentType} HTTP/1.1
+GET ~/api/libraryvariablesets{?skip,contentType,ids} HTTP/1.1
 ```
 
 Lists all of the library variable sets in the current Octopus installation. The results will be sorted alphabetically by name.
@@ -89,6 +95,7 @@ The response will be a collection of resources. This query uses pagination, so a
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Filters the returned model by the specified `ids`. The ids can either be comma seperated or the `ids` parameter can be specfied multiple times.
  - Access is restricted to users in teams with `LibraryVariableSetView` permission.
 
 ***

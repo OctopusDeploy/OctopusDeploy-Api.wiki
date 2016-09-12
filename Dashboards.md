@@ -22,6 +22,11 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>IsFiltered</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>[[Items|DashboardItems]]</strong></td>
    <td></td>
    <td></td>
@@ -53,7 +58,17 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>ProjectLimit</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>[[Projects|DashboardProjects]]</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>[[Tenants|DashboardTenants]]</strong></td>
    <td></td>
    <td></td>
   </tr>

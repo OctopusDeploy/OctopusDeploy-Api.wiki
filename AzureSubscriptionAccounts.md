@@ -1,4 +1,4 @@
-_Added in Octopus 3.0_
+
 
 ### Properties
 
@@ -70,6 +70,16 @@ _Added in Octopus 3.0_
   <tr>
    <td><strong>SubscriptionNumber</strong></td>
    <td>POST, PUT (required)</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>TenantIds</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>TenantTags</strong></td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
  </tbody>
@@ -188,7 +198,7 @@ Notes:
 GET /api/accounts/{id}/cloudServices HTTP/1.1
 ```
 
-Lists the hosted services associated with an Azure account.
+Lists the cloud services associated with an Azure account.
 
 Notes:
 
@@ -215,6 +225,19 @@ GET /api/accounts/{accountId}/websites HTTP/1.1
 ```
 
 Lists the websites associated with an Azure account.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `AccountView` permission covering relevant resources.
+
+***
+
+```http
+GET /api/accounts/{id}/resourceGroups HTTP/1.1
+```
+
+Lists the Resource Groups associated with an Azure account.
 
 Notes:
 

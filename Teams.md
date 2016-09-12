@@ -84,6 +84,17 @@ A group of users that can be assigned to roles in projects and environments.
             the team can exercise its roles in all projects.</td>
   </tr>
   <tr>
+   <td><strong>TenantIds</strong></td>
+   <td>POST, PUT</td>
+   <td>The tenants that the team can exercise its roles for. If empty,
+            the team can exercise its roles for all tenants.</td>
+  </tr>
+  <tr>
+   <td><strong>TenantTags</strong></td>
+   <td>POST, PUT</td>
+   <td>Tags that are evaluated on demand to act as if the tenant was explicitly selected.</td>
+  </tr>
+  <tr>
    <td><strong>UserRoleIds</strong></td>
    <td>POST, PUT</td>
    <td>The roles that the team belongs to.</td>

@@ -17,6 +17,11 @@
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
+   <td><strong>ChannelEnvironments</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Environments</strong></td>
    <td></td>
    <td></td>

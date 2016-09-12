@@ -58,11 +58,6 @@
    <td></td>
   </tr>
   <tr>
-   <td><strong>SensitiveProperties</strong></td>
-   <td></td>
-   <td></td>
-  </tr>
-  <tr>
    <td><strong>Version</strong></td>
    <td></td>
    <td></td>
@@ -141,6 +136,7 @@ Creates a new action template.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
+ - Ensures that if a step template is saved with a depricated variable, it is synced up with the correctly expected variable
  - Access is restricted to users in teams with `ActionTemplateCreate` permission.
 
 ***
@@ -155,6 +151,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - The template version will be incremented, forcing users of the template to update.
+ - Ensures that if a step template is saved with a depricated variable, it is synced up with the correctly expected variable
  - Access is restricted to users in teams with `ActionTemplateEdit` permission.
 
 ***

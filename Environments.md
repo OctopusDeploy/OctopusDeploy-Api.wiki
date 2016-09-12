@@ -10,7 +10,7 @@ Represents an environment. Environments are user-defined and map to real world d
   "Description": "Our production (live) environment",
   "SortOrder": 4,
   "UseGuidedFailure": false,
-  "LastModifiedOn": "2015-11-09T03:44:30.5842198+00:00",
+  "LastModifiedOn": "2016-09-11T23:57:10.6724943+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": {},
@@ -96,6 +96,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `EnvironmentView` permission covering relevant environments.
+ - Filters the returned model by the specified `ids`. The ids can either be comma seperated or the `ids` parameter can be specfied multiple times.
 
 ***
 
@@ -113,7 +114,7 @@ Notes:
 ***
 
 ```http
-GET ~/api/environments{?skip} HTTP/1.1
+GET ~/api/environments{?skip,ids} HTTP/1.1
 ```
 
 Lists all of the environments in the current Octopus installation. The results will be sorted by the `SortOrder` field on each environment.

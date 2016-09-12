@@ -67,3 +67,16 @@ Notes:
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `DeploymentCreate` and `ReleaseView` permissions covering relevant resources.
 
+***
+
+```http
+GET /api/releases/{id}/deployments/preview/{environment}/{tenant} HTTP/1.1
+```
+
+Gets a document that describes what steps will/won't be run during a deployment to a given environment for the given tenant.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `DeploymentCreate` and `ReleaseView` permissions covering relevant resources.
+

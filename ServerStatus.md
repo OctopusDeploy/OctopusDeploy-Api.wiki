@@ -144,7 +144,7 @@ Notes:
 GET /api/serverstatus/nuget HTTP/1.1
 ```
 
-Provides statistics for the built-in NuGet repository.
+Provides statistics for the built-in package repository.
 
 Notes:
 

@@ -27,6 +27,16 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>IncludedTenantIds</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>IncludedTenantTags</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>LastModifiedBy</strong></td>
    <td></td>
    <td>The username of the user who last modified this resource.</td>
@@ -41,6 +51,11 @@
    <td></td>
    <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
             the server.</td>
+  </tr>
+  <tr>
+   <td><strong>ProjectLimit</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
   </tr>
  </tbody>
 </table>

@@ -1,7 +1,11 @@
-Octopus doesn't just store information; it actively *does* things. Examples include deployments, checking that machines are 
-            online, automated database backups, and more. These "tasks" are queued and executed asynchronously, and their progress and logs 
-            can be monitored using the HTTP API. Some tasks are created automatically; for example, Octopus will automatically create a task 
-            to check the status of all machines every 5 minutes. Some tasks are created implicitly, such as when a deployment is created to execute 
+Octopus doesn't just store information; it actively *does* things. Examples include deployments, checking that
+            machines are
+            online, automated database backups, and more. These "tasks" are queued and executed asynchronously, and their
+            progress and logs
+            can be monitored using the HTTP API. Some tasks are created automatically; for example, Octopus will automatically
+            create a task
+            to check the status of all machines every 5 minutes. Some tasks are created implicitly, such as when a deployment
+            is created to execute
             the actual deployment. And some tasks can be created manually, such as backup tasks and sending test emails.
 
 ### Properties
@@ -34,7 +38,8 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
   <tr>
    <td><strong>Completed</strong></td>
    <td></td>
-   <td>A value indicating the completion status of the task. May be "Timed out", "Queued...", "Executing...", or the time at 
+   <td>A value indicating the completion status of the task. May be "Timed out", "Queued...", "Executing...",
+            or the time at
             which the task completed for completed tasks.</td>
   </tr>
   <tr>
@@ -44,8 +49,9 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
   </tr>
   <tr>
    <td><strong>Description</strong></td>
-   <td>POST (required)</td>
-   <td>A short, human-understandable description of this task. An example might be "Manual database backup". This is the 
+   <td>POST</td>
+   <td>A short, human-understandable description of this task. An example might be "Manual database backup".
+            This is the
             name that will be shown in the task list.</td>
   </tr>
   <tr>
@@ -82,7 +88,8 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
   <tr>
    <td><strong>IsCompleted</strong></td>
    <td></td>
-   <td>A value indicating whether the task has completed (that is, not queued, not running, and not paused; may have finished successfully or failed).</td>
+   <td>A value indicating whether the task has completed (that is, not queued, not running, and not paused;
+            may have finished successfully or failed).</td>
   </tr>
   <tr>
    <td><strong>LastModifiedBy</strong></td>
@@ -97,23 +104,20 @@ Octopus doesn't just store information; it actively *does* things. Examples incl
   <tr>
    <td><strong>LastUpdatedTime</strong></td>
    <td></td>
-   <td>The time that the Octopus server last updated the status of this task. For a running task this should happen 
+   <td>The time that the Octopus server last updated the status of this task. For a running task this should
+            happen
             at least every couple of minutes.</td>
   </tr>
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
-  </tr>
-  <tr>
-   <td><strong>LogFileAttachmentSize</strong></td>
-   <td></td>
-   <td>The size of the task log file.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
+            the server.</td>
   </tr>
   <tr>
    <td><strong>Name</strong></td>
    <td>POST (required)</td>
-   <td>The name of the task to create. This name must be one of the list of possible names documented in the 
+   <td>The name of the task to create. This name must be one of the list of possible names documented in the
             create API operation documentation.</td>
   </tr>
   <tr>
@@ -154,7 +158,7 @@ Gets a single task by ID, including the full task log as a tree of activity elem
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Access is restricted to users in teams with `TaskViewLog` permission covering relevant resources.
+ - Access is restricted to users in teams with `TaskView` permission covering relevant resources.
 
 ***
 
@@ -167,7 +171,7 @@ Gets the full task log of a given resource as plain text. Useful when the log ne
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Access is restricted to users in teams with `TaskViewLog` permission covering relevant resources.
+ - Access is restricted to users in teams with `TaskView` permission covering relevant resources.
 
 ***
 
@@ -185,10 +189,12 @@ Notes:
 ***
 
 ```http
-GET /api/tasks/{id}/queued-behind HTTP/1.1
+GET ~/api/tasks/{id}/queued-behind{?skip} HTTP/1.1
 ```
 
 Gets a list of tasks that this task is currently queued behind.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
 Notes:
 
@@ -229,7 +235,7 @@ Notes:
 POST /api/tasks/{id}/cancel HTTP/1.1
 ```
 
-Marks the given task as cancelled.
+Marks the given task as canceled.
 
 Notes:
 
@@ -248,7 +254,7 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `TaskCreate` permission covering relevant projects and environments.
- - The task name must be one of: Backup, Health, Retention, Upgrade, TestEmail, AdHocScript, UpdateCalamari
+ - The task name must be one of: Backup, Health, Retention, Upgrade, TestEmail, AdHocScript, UpdateCalamari, TestAzureAccount, SystemIntegrityCheck
  - Task arguments will bet set.
  - Health check tasks require EnvironmentView and MachineEdit permissions in the environments being checked; all others require administrator permission.
  - The TaskQueue will short circut the default delay between popping the next task off the queue.

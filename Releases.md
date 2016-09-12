@@ -88,6 +88,22 @@ The following operations are supported:
 ***
 
 ```http
+GET ~/api/channels/{id}/releases{?skip} HTTP/1.1
+```
+
+Lists all of the releases that belong to the given channel. Releases will be ordered from most recent to least recent.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `ProcessView` permission covering relevant projects.
+ - Access is restricted to users in teams with `ReleaseView` permission covering relevant projects.
+
+***
+
+```http
 GET ~/api/releases{?skip} HTTP/1.1
 ```
 
@@ -172,7 +188,7 @@ Notes:
  - Access is restricted to users in teams with `ReleaseCreate` permission covering relevant projects.
  - If missing, sets the ChannelId for a release to the available project channel if only one is available.
  - You must set the `ProjectId` field to a valid project. A snapshot of the deployment process and variables will be created.
- - A version must be specified for every included NuGet package.
+ - A version must be specified for every included package.
  - Ensures that any packages selected dont violate the configured package rules set up for the selected channel. 
 
 ***
@@ -188,7 +204,7 @@ Notes:
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `ReleaseEdit` permission covering relevant projects.
  - Checks that a modified channel will not result in steps being skipped that previously ran.
- - A version must be specified for every included NuGet package.
+ - A version must be specified for every included package.
  - Ensures that any packages selected dont violate the configured package rules set up for the selected channel. 
 
 ***

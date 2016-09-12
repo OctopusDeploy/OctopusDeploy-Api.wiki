@@ -17,6 +17,16 @@
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
+   <td><strong>CanPerformUntenantedDeployment</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>EnvironmentIds</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>LastModifiedBy</strong></td>
    <td></td>
    <td>The username of the user who last modified this resource.</td>
@@ -44,6 +54,11 @@
   </tr>
   <tr>
    <td><strong>Slug</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>TenantDeploymentMode</strong></td>
    <td></td>
    <td></td>
   </tr>

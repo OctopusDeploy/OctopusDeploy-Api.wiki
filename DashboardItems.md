@@ -17,6 +17,11 @@
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
+   <td><strong>ChannelId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>CompletedTime</strong></td>
    <td></td>
    <td></td>
@@ -114,6 +119,11 @@
   </tr>
   <tr>
    <td><strong>TaskId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>TenantId</strong></td>
    <td></td>
    <td></td>
   </tr>

@@ -1,4 +1,4 @@
-_Added in Octopus 3.2_
+
 
 ### Properties
 

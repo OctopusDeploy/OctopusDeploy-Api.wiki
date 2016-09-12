@@ -93,7 +93,7 @@ Notes:
 GET /api/variables/names HTTP/1.1
 ```
 
-List the names of variables that can be used in deployment actions. If a project is specified, this will include variables in that project.
+List the names of variables that can be used in deployment actions. If a project is specified, this will include variables in that project.  If a project environments filter is specified, project variables only scoped to the environment will be excluded. 
 
 Notes:
 

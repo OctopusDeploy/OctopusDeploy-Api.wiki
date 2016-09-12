@@ -17,6 +17,11 @@
    <td>A unique identifier for this resource.</td>
   </tr>
   <tr>
+   <td><strong>ChannelId</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Comments</strong></td>
    <td>POST</td>
    <td></td>
@@ -111,6 +116,11 @@
    <td></td>
   </tr>
   <tr>
+   <td><strong>TenantId</strong></td>
+   <td>POST</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>UseGuidedFailure</strong></td>
    <td>POST</td>
    <td>If set to true, the deployment will prompt for manual intervention (Fail/Retry/Ignore) when
@@ -127,7 +137,7 @@ The following operations are supported:
 ***
 
 ```http
-GET ~/api/deployments{?skip,take,projects,environments,taskState} HTTP/1.1
+GET ~/api/deployments{?skip,take,projects,environments,channels,taskState} HTTP/1.1
 ```
 
 Lists all of the deployments in the current Octopus installation, from projects, releases and environments accessible by the current user. The results will be sorted from most recent to least recent deployment.
@@ -163,8 +173,7 @@ Creates a new deployment.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - The deployment will be executed in the background using a task. You can fetch the task and monitor the progress of the deployment by following the `Task` link returned by the created deployment.
- - Access is restricted to users in teams with `DeploymentCreate` permission covering relevant projects and environments.
+ - Access is restricted to users in teams with `DeploymentCreate` permission covering relevant resources.
 
 ***
 

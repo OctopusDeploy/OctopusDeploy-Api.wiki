@@ -1,6 +1,6 @@
 Events are automatically created when significant actions take place within Octopus by users. Examples are adding
             environments, modifying projects,
-            deploying releases, cancelling tasks, and so on. Events can be used to provide an audit trail of what has happened
+            deploying releases, canceling tasks, and so on. Events can be used to provide an audit trail of what has happened
             in the system. The HTTP API *cannot*
             be used to add, modify or delete events.
 
@@ -17,7 +17,7 @@ Events are automatically created when significant actions take place within Octo
   "UserId": "users-123",
   "Username": "john.smith",
   "IdentityEstablishedWith": "Command-line or tools",
-  "Occurred": "2015-11-09T03:44:30.5872146+00:00",
+  "Occurred": "2016-09-11T23:57:10.6764722+00:00",
   "Message": "Machine My Machine was created",
   "MessageHtml": "Machine <a href='/r/machines-17'>My Machine</a> was created",
   "MessageReferences": [
@@ -29,7 +29,7 @@ Events are automatically created when significant actions take place within Octo
   ],
   "Comments": null,
   "Details": null,
-  "LastModifiedOn": "2015-11-09T03:44:30.6422308+00:00",
+  "LastModifiedOn": "2016-09-11T23:57:10.6916013+00:00",
   "LastModifiedBy": "administrator",
   "Links": {
     "Self": {}
@@ -150,7 +150,7 @@ Notes:
 ***
 
 ```http
-GET ~/api/events{?skip,regarding,user,from,to} HTTP/1.1
+GET ~/api/events{?skip,regarding,regardingAny,user,from,to,internal} HTTP/1.1
 ```
 
 List all of the the audit events collected to date. Events can be filtered by the documents they are regarding, or the user ID that the event was created by. Events will be ordered by the date of the event, descending.

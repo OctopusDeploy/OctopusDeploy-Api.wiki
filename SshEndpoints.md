@@ -1,4 +1,4 @@
-_Added in Octopus 3.0_
+
 
 ### Properties
 
@@ -54,6 +54,11 @@ _Added in Octopus 3.0_
   </tr>
   <tr>
    <td><strong>Port</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>ProxyId</strong></td>
    <td>POST, PUT</td>
    <td></td>
   </tr>

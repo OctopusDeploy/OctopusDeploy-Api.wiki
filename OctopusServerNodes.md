@@ -1,4 +1,4 @@
-_Added in Octopus 3.0_
+
 
 ### Properties
 
@@ -79,10 +79,9 @@ Lists the name and ID of all Octopus Server nodes.
 
 The response will be an array of objects, each with only a name and ID. This query *does not* use pagination; instead, all items will be returned. Keep in mind that this may be a large number of items and so could take some time. This query is designed for populating collections of reference data such as combo boxes and drop downs. Note also that the results may be stale.
 
-Notes:
+Note:
 
  - Users must be authenticated with an API key to perform this action.
- - Only Octopus Administrators can perform this action.
 
 ***
 
@@ -123,5 +122,20 @@ Modifies an Octopus Server node.
 Notes:
 
  - Users must be authenticated with an API key to perform this action.
- - Users must have the 'AdministerSystem' permission in at least one environment for each machine.
+ - Only Octopus Administrators can perform this action.
+
+***
+
+```http
+DELETE /api/octopusservernodes/{id} HTTP/1.1
+```
+
+Deletes an Octopus Server node.
+
+The resource will be marked as deleted and will no longer appear in any query results. A new background task will be created to delete the resource as well as any child resources it owns. The JSON representation of this task will be returned as the result of this request.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Only Octopus Administrators can perform this action.
 

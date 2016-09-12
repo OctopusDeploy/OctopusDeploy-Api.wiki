@@ -1,4 +1,4 @@
-_Added in Octopus 3.0_
+
 
 ### Properties
 
@@ -36,6 +36,11 @@ _Added in Octopus 3.0_
    <td></td>
    <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
             the server.</td>
+  </tr>
+  <tr>
+   <td><strong>[[TentacleVersionDetails|TentacleDetails]]</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
   </tr>
   <tr>
    <td><strong>Thumbprint</strong></td>

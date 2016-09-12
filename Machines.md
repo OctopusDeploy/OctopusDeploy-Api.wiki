@@ -1,4 +1,4 @@
-_Breaking changes in 3.0_
+
 
 ### Properties
 
@@ -32,8 +32,18 @@ _Breaking changes in 3.0_
    <td></td>
   </tr>
   <tr>
+   <td><strong>HealthStatus</strong></td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>IsDisabled</strong></td>
    <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>IsInProcess</strong></td>
+   <td></td>
    <td></td>
   </tr>
   <tr>
@@ -53,6 +63,11 @@ _Breaking changes in 3.0_
             the server.</td>
   </tr>
   <tr>
+   <td><strong>MachinePolicyId</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
    <td><strong>Name</strong></td>
    <td>POST, PUT</td>
    <td></td>
@@ -70,6 +85,16 @@ _Breaking changes in 3.0_
   <tr>
    <td><strong>StatusSummary</strong></td>
    <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>TenantIds</strong></td>
+   <td>POST, PUT</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td><strong>TenantTags</strong></td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
@@ -119,6 +144,7 @@ Notes:
  - Users must be authenticated with an API key to perform this action.
  - Users must have the 'MachineView' permission in at least one environment for each machine.
  - Filter machines by thumbprint
+ - If we've loaded a machine with an untrusted thumbprint, reload the Halibut configuration
 
 ***
 
@@ -140,6 +166,21 @@ GET /api/machines/{id}/connection HTTP/1.1
 ```
 
 Get the status of the network connection between the Octopus server and a machine.
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `MachineView` permission covering relevant resources.
+
+***
+
+```http
+GET ~/api/machines/{id}/tasks{?skip} HTTP/1.1
+```
+
+Get the history of related tasks a machine.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 30 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
 
 Notes:
 
@@ -176,6 +217,7 @@ Notes:
  - Several communication-related properties including CommunicationStyle, Uri and Thumbprint have moved from the root Machine resource to the Endpoint property. The obsolete resource format is still supported for 2.x compatibility but will be removed in 3.x - new code should use Endpoint.
  - If the machine uses an Account to configure its endpoint, the account must be accessible in all of the Machine's environments
  - Communications will be reconfigured so that the machine can connect to the server.
+ - If no machine policy is assigned, sets the default MachinePolicyId for a machine.
 
 ***
 
@@ -192,6 +234,7 @@ Notes:
  - Several communication-related properties including CommunicationStyle, Uri and Thumbprint have moved from the root Machine resource to the Endpoint property. The obsolete resource format is still supported for 2.x compatibility but will be removed in 3.x - new code should use Endpoint.
  - If the machine uses an Account to configure its endpoint, the account must be accessible in all of the Machine's environments
  - Communications will be reconfigured so that the machine can connect to the server.
+ - If no machine policy is assigned, sets the default MachinePolicyId for a machine.
 
 ***
 
@@ -221,6 +264,22 @@ Notes:
 
  - Users must be authenticated with an API key to perform this action.
  - Access is restricted to users in teams with `MachineView` permission covering relevant resources.
+
+***
+
+```http
+GET ~/api/machinepolicies/{id}/machines{?skip} HTTP/1.1
+```
+
+Lists all of the machines that belong to the given machine policy.
+
+The response will be a collection of resources. This query uses pagination, so a maximum of 10 items will be returned per page of results. The results may also be stale. [[Learn more about pagination and stale results|Links]].
+
+Notes:
+
+ - Users must be authenticated with an API key to perform this action.
+ - Access is restricted to users in teams with `MachinePolicyView` permission.
+ - Access is restricted to users in teams with `MachineView` permission.
 
 ***
 
