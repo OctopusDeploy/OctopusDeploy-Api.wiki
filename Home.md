@@ -18,7 +18,7 @@ You'll need an API key to access the API. You can get your API key from your pro
 
 You can browse the API of our demo server by signing in as a Guest:
 
-[http://demo.octopus.com/api](http://demo.octopus.com/api)
+[https://demo.octopus.com/api](https://demo.octopus.com/api)
 
 ### Use your developer tools
 
