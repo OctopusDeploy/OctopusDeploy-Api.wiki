@@ -54,7 +54,7 @@ If the specification does not contain any values, the variable is unscoped.
    <td></td>
    <td>  
 
-If this is a [prompted variable](https://octopus.com/docs/deploying-applications/variables/prompted-variables), the [[prompt options|VariablePromptOptions]], otherwise `null`.
+If this is a <a href="https://octopus.com/docs/deploying-applications/variables/prompted-variables">prompted variable</a>, the [[prompt options|VariablePromptOptions]], otherwise `null`.
    </td>
   </tr>
  </tbody>
