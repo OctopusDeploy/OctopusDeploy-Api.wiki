@@ -24,13 +24,19 @@ Represents a collection of variables that is attached to a document.
   <tr>
    <td><strong>Scope</strong></td>
    <td></td>
-   <td>The [[scope specification|ScopeSpecification]] of this variable which defines the scope of the variable. 
-   
+   <td>
+<p>
+The scope specification of this variable which defines the scope of the variable.
+</p>
+<p>   
 The scope specification is a dictionary indexed by the object type. The value is a list of Ids of that object type.
-
+</p>
+<p> 
 Use the [[variable scope value|VariableScopeValues]] lookup on the [[variable set|VariableSets]] to map the ids to names.
-
+</p>
+<p> 
 If the specification does not contain any values, the variable is unscoped.
+</p>
 </td>
   </tr>
   <tr>
