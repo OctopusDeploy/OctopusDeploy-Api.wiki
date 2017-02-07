@@ -28,7 +28,7 @@ Represents a collection of variables that is attached to a document.
    
 The scope specification is a dictionary indexed by the object type. The value is a list of Ids of that object type.
 
-Use the [[variable scope value|VariableScopeValues]] lookup on the [[variable set|VariableSet]] to map the ids to names.
+Use the [[variable scope value|VariableScopeValues]] lookup on the [[variable set|VariableSets]] to map the ids to names.
 
 If the specification does not contain any values, the variable is unscoped.
 </td>
@@ -46,7 +46,10 @@ If the specification does not contain any values, the variable is unscoped.
   <tr>
    <td><strong>Prompt</strong></td>
    <td></td>
-   <td>If this is a [prompted variable](https://octopus.com/docs/deploying-applications/variables/prompted-variables), the [[prompt options|VariablePromptOptions]], otherwise `null`.</td>
+   <td>  
+
+If this is a [prompted variable](https://octopus.com/docs/deploying-applications/variables/prompted-variables), the [[prompt options|VariablePromptOptions]], otherwise `null`.
+   </td>
   </tr>
  </tbody>
 </table>

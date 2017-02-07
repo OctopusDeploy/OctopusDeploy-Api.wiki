@@ -1,4 +1,4 @@
-The options a [prompted variable](https://octopus.com/docs/deploying-applications/variables/prompted-variables).
+The prompt options for a [prompted variable](https://octopus.com/docs/deploying-applications/variables/prompted-variables).
 
 ### Properties
 

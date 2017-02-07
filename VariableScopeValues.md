@@ -1,5 +1,5 @@
 The variable scope values is a lookup that provides an convinient way to map object ids to names for the 
-[[scope specifications|ScopeSpecification]] in the [[variables|Variables]] property of [[variable sets|VariableSets]].
+scope specifications in the [[variables|Variables]] property of [[variable sets|VariableSets]].
 
 ### Properties
 

@@ -40,12 +40,12 @@ Represents a collection of variables that is attached to a document.
    <td><strong>ScopeValues</strong></td>
    <td></td>
    <td>The [[scope lookup values|VariableScopeValues]] that provide a mapping between object ids and object names for the 
-   [[scope specifications|ScopeSpecification]] of variables.</td>
+   [[scope specifications|Variables]] of variables.</td>
   </tr>
   <tr>
    <td><strong>[[Variables|Variables]]</strong></td>
    <td></td>
-   <td>Gets the collection of variables.</td>
+   <td>Gets the collection of [[variables|Variables]].</td>
   </tr>
   <tr>
    <td><strong>Version</strong></td>
