@@ -29,8 +29,7 @@ Represents a collection of variables that is attached to a document.
   <tr>
    <td><strong>Links</strong></td>
    <td></td>
-   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on
-            the server.</td>
+   <td>A dictionary of links to other related resources. These links can be used to navigate the resources on the server.</td>
   </tr>
   <tr>
    <td><strong>OwnerId</strong></td>
@@ -40,7 +39,8 @@ Represents a collection of variables that is attached to a document.
   <tr>
    <td><strong>ScopeValues</strong></td>
    <td></td>
-   <td>Gets the scope values that apply to the variables.</td>
+   <td>The [[scope lookup values|VariableScopeValues]] that provide a mapping between object ids and object names for the 
+   [[scope specifications|ScopeSpecification]] of variables.</td>
   </tr>
   <tr>
    <td><strong>[[Variables|Variables]]</strong></td>
