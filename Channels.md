@@ -54,7 +54,7 @@
   </tr>
   <tr>
    <td><strong>ProjectId</strong></td>
-   <td>POST</td>
+   <td>POST, PUT</td>
    <td></td>
   </tr>
   <tr>
