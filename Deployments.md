@@ -137,7 +137,7 @@ The following operations are supported:
 ***
 
 ```http
-GET ~/api/deployments{?skip,take,projects,environments,channels,taskState} HTTP/1.1
+GET ~/api/deployments{?skip,take,projects,environments,channels,taskState,sortOrder} HTTP/1.1
 ```
 
 Lists all of the deployments in the current Octopus installation, from projects, releases and environments accessible by the current user. The results will be sorted from most recent to least recent deployment.
