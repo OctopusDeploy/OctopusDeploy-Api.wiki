@@ -47,6 +47,4 @@ The links at the bottom of the resource allow you to traverse the pages of resul
 
 ### Non-stale results
 
-Octopus Deploy uses RavenDB, a document database, as its backing store. One of the many features of RavenDB is that it performs indexing asynchronously in the background in an **eventually consistent** model. This means that when the Octopus Deploy server queries RavenDB, it might be looking at stale results; an item may have been added or deleted, but it may not have appeared in the index yet. 
-
-API requests that return a collection based on a RavenDB query will return a flag indicating whether the results are stale (`IsStale` above). **By default, all query API requests will potentially return stale results.** We do this so that most requests can be served quickly. 
+API requests that return a collection will return a flag indicating whether the results are stale (`IsStale` above). **By default, all query API requests will potentially return stale results.** We do this so that most requests can be served quickly. 
