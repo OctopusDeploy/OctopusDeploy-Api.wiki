@@ -71,7 +71,8 @@
   <tr>
    <td><strong>SelectedPackages</strong></td>
    <td></td>
-   <td></td>
+   <td><strong>Deprecated</strong> <code>SelectedPackage.StepName</code><br/>
+       Use <code>SelectedPackage.ActionName</code> instead.</td>
   </tr>
   <tr>
    <td><strong>Version</strong></td>
