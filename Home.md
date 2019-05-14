@@ -4,11 +4,7 @@ _Applies to Octopus Deploy 2.x and above_
 
 In Octopus Deploy 2.0, we made a lot of improvements to the API. While many of the concepts are the same and should be easy to migrate, it is important to note that _the Octopus 1.x and Octopus 2.x+ APIs are not compatible_.
 
-### Samples
-
-Over time supporting customers we have been building up a series of samples using the Octopus API for different purposes. [Take a look at the code in this repository](https://github.com/OctopusDeploy/OctopusDeploy-Api) for samples in different languages.
-
-### Jumping in
+### Authenticating with the API
 
 The Octopus Deploy API is available at:
 
@@ -19,6 +15,10 @@ You'll need an API key to access the API. You can get your API key from your pro
 You can browse the API of our demo server by signing in as a Guest:
 
 [https://demo.octopus.com/api](https://demo.octopus.com/api)
+
+### Samples
+
+Over time supporting customers we have been building up a series of samples using the Octopus API for different purposes. [Take a look at the code in this repository](https://github.com/OctopusDeploy/OctopusDeploy-Api) for samples in different languages.
 
 ### Use your developer tools
 
